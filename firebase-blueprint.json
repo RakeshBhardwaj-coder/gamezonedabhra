@@ -1,0 +1,268 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile document in GameZone.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID of the profile owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "description": "Player display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Player email address.",
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "username", "email", "createdAt", "updatedAt"]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Owner-editable site copy, section titles, and AdSense publisher configuration.",
+      "type": "object",
+      "properties": {
+        "welcomePrefix": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "brandHighlight": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "aboutText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "catalogTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "gamezoneSectionTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "footerText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "adsenseClientId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "welcomePrefix",
+        "brandHighlight",
+        "aboutText",
+        "catalogTitle",
+        "gamezoneSectionTitle",
+        "footerText",
+        "adsenseClientId",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "GameItem": {
+      "title": "GameItem",
+      "description": "Owner-managed game entry stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "pc": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "siteUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "thumbnail": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "videoId": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "genre": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "ageRating": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "isGameZone": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "pc",
+        "siteUrl",
+        "thumbnail",
+        "videoId",
+        "genre",
+        "ageRating",
+        "isGameZone",
+        "hidden",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdSlotConfig": {
+      "title": "AdSlotConfig",
+      "description": "Configuration for a dedicated advertisement slot on GameZone.",
+      "type": "object",
+      "properties": {
+        "slotId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "adsenseSlotId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "customHeadline": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "customBody": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "customCta": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "customUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "slotId",
+        "label",
+        "enabled",
+        "adsenseSlotId",
+        "customHeadline",
+        "customBody",
+        "customCta",
+        "customUrl",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profile documents keyed by authenticated user UID."
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Publicly readable, owner-editable global site content and AdSense configuration."
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/GameItem" },
+      "description": "Publicly readable, owner-managed catalog game overrides and additions."
+    },
+    "/adSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/AdSlotConfig" },
+      "description": "Publicly readable, owner-editable advertisement placement configurations."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "GameZone",
+  "description": "All PC games you want to play! Browse game trailers, filter by age rating, and register for gaming plans at GameZone.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

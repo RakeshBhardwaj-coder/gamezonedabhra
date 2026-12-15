@@ -1,0 +1,3 @@
+User-agent: *
+  Disallow:
+  Sitemap: https://gamezonedabhara.web.app/sitemap.xml

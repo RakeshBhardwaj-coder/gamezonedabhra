@@ -1,0 +1,2649 @@
+/* import font */
+/* Welcome-font */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+/* about-font */
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+/* font */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Raleway:wght@401&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* import font end*/
+/* userprofile font */
+@font-face {
+  font-family: 'VeniteFont';
+  /* Replace with your font's name */
+  src: url('../font/VeniteAdoremusStraight.ttf') format('truetype');
+  /* Replace with your font file path */
+}
+
+/* userprofile font end*/
+
+/* */
+
+body {
+  user-select: none;
+  cursor: url('../icon/mouse-cursor.png'), auto;
+}
+
+/* User profile & Google avatar */
+.userProfileContainer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.userBtn {
+  border: 2px solid rgba(59, 130, 246, 0.35);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f9f9f9;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.userBtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.userBtn:hover {
+  transform: scale(1.06);
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+.user-options {
+  position: absolute;
+  background-color: #ffffff;
+  color: #111827;
+  min-width: 190px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  border: 1px solid #e5e7eb;
+  z-index: 50;
+  border-radius: 10px;
+  padding: 6px 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  visibility: hidden;
+  right: 0;
+  top: calc(100% + 6px);
+}
+
+.userProfileContainer:hover .user-options,
+.userProfileContainer.open .user-options {
+  opacity: 1;
+  visibility: visible;
+}
+
+.user-options a {
+  color: #111827;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  font-size: 0.92rem;
+  transition: background-color 0.2s ease;
+}
+
+.user-options a:hover {
+  background-color: #f3f4f6;
+}
+
+.user-name {
+  font-weight: 700;
+  margin: 8px 14px 2px;
+  color: #111827;
+  font-size: 0.95rem;
+}
+
+.user-email {
+  font-weight: 500;
+  font-size: 0.78rem;
+  margin: 0 14px 8px;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 8px;
+  color: #6b7280;
+  word-break: break-all;
+}
+
+/* user profile end */
+
+/* loading bar  */
+
+.loadingBar {
+  font-size: 80px;
+  width: 60px;
+  height: 60px;
+  border: 6px solid #ccc;
+  border-top: 6px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite;
+  display: none;
+}
+
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+#completeCentered{
+  text-align: center;
+}
+/* loading bar end */
+#alert-text {
+  text-align: center;
+  margin-top: 20px;
+  font-family: "Open Sans", serif;
+  color: #1456ac;
+  /* Red for errors */
+  font-weight: bold;
+}
+
+.signup-container,
+.login-container,
+.forgot-password-container {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 300px;
+}
+
+body.night-mode .signup-container,
+body.night-mode .login-container,
+body.night-mode .forgot-password-container {
+  background-color: rgb(46, 41, 41);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  width: 300px;
+}
+body.night-mode #text{
+  color: wheat;
+}
+body.night-mode input{
+  background-color: rgb(83, 87, 90);
+  color: white;
+  border-color:rgb(58, 56, 56);
+  
+}
+
+/* h2 {
+  text-align: center;
+  margin-bottom: 20px;
+} */
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+#signUpBtn {
+  width: 100%;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+
+}
+
+#verifyEmailBtn {
+  margin: 10px 0px;
+  padding: 5px;
+  background-color: #4cafa7;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#signUpBtn:hover {
+  background-color: #45a049;
+}
+
+#loginBtn {
+  width: 100%;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#loginBtn:hover {
+  background-color: #45a049;
+}
+
+#forgotPageBtn {
+  background: none;
+  /* Transparent background */
+  border: none;
+  /* No border */
+  color: #007bff;
+  /* Link color */
+  text-decoration: underline;
+  /* Underline to indicate a link */
+  cursor: pointer;
+  /* Pointer cursor on hover */
+  padding: 0;
+  /* Remove default padding */
+  font-size: 1em;
+  /* Inherit font size or adjust as needed */
+  font-family: inherit;
+  /* Inherit font family */
+  margin-top: 10px;
+  /* Add some space above the button */
+  display: block;
+  /* Make it a block-level element for better spacing */
+  text-align: center;
+  /* Center the text */
+}
+
+#forgotPageBtn:hover {
+  color: #0056b3;
+  /* Darker color on hover */
+}
+
+#forgotPageBtn:focus {
+  outline: none;
+  /* Remove default focus outline */
+  color: #0056b3;
+  /* Darker color on focus */
+}
+
+
+#text {
+  text-align: center;
+  /* Center the text */
+  margin-top: 10px;
+  /* Add some spacing */
+  font-size: 1em;
+  /* Adjust font size if needed */
+  color: #555;
+  /* Set text color */
+}
+
+#switchPageBtn {
+  background: none;
+  /* Transparent background */
+  border: none;
+  /* No border */
+  color: #007bff;
+  /* Link color */
+  text-decoration: underline;
+  /* Underline to indicate a link */
+  cursor: pointer;
+  /* Pointer cursor on hover */
+  padding: 0;
+  /* Remove default padding */
+  font-size: 1em;
+  /* Inherit font size or adjust */
+  font-family: inherit;
+  /* Inherit font family */
+}
+
+#switchPageBtn:hover {
+  color: #0056b3;
+  /* Darker color on hover */
+}
+
+#switchPageBtn:focus {
+  outline: none;
+  /* Remove default focus outline */
+  color: #0056b3;
+  /* Darker color on focus */
+}
+
+#resetPassBtn {
+
+  width: 100%;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#resetPassBtn:hover {
+  background-color: #45a049;
+}
+
+
+#backPageBtn {
+  display: block;
+  text-align: center;
+  background: none;
+  /* Transparent background */
+  border: none;
+  /* No border */
+  color: #007bff;
+  /* Link color */
+  text-decoration: underline;
+  /* Underline to indicate a link */
+  cursor: pointer;
+  /* Pointer cursor on hover */
+  padding: 0;
+  /* Remove default padding */
+  font-size: 1em;
+  /* Inherit font size or adjust */
+  font-family: inherit;
+  /* Inherit font family */
+}
+
+#backPageBtn:hover {
+  color: #0056b3;
+  /* Darker color on hover */
+}
+
+#backPageBtn:focus {
+  outline: none;
+  /* Remove default focus outline */
+  color: #0056b3;
+  /* Darker color on focus */
+}
+
+/* a{
+text-decoration: none;
+} */
+/* signup/login/frogetpassword page end */
+
+/* profile icon end */
+
+
+
+/* Centered container for other Pages */
+.centeredContainer {
+
+  min-height: 80vh;
+  background-color: #f8f8f8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Center vertically */
+  align-items: center;
+  /* Center horizontally */
+}
+
+/* Centered Container for other pages End */
+
+/* page scroller */
+.pageup-btn {
+  position: fixed;
+  bottom: 20px;
+  /* Adjust as needed */
+  right: 20px;
+  /* Adjust as needed */
+  background-color: #3498db;
+  /* Blue background, change to your preference */
+  border: none;
+  border-radius: 50%;
+  /* Circular button */
+  width: 50px;
+  /* Adjust size */
+  height: 50px;
+  /* Adjust size */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+  /* Subtle shadow */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  /* Smooth transitions */
+  z-index: 1000;
+  /* Ensure it's above other elements */
+}
+
+.pageup-btn:hover {
+  background-color: #2980b9;
+  /* Darker blue on hover */
+  transform: translateY(-3px);
+  /* Slightly lift on hover */
+}
+
+.pageup-btn img {
+  width: 24px;
+  /* Adjust icon size */
+  height: 24px;
+  /* Adjust icon size */
+  filter: brightness(0) invert(1);
+  /* White icon */
+}
+
+/* Optional: Add a subtle animation on scroll */
+.pageup-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.pageup-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+
+/* page scroller end */
+
+
+/* start of night btn */
+body.night-mode #toggleView {
+  background-color: #1f2937;
+}
+
+body.night-mode #toggleView:hover {
+  background-color: #374151;
+  border-radius: 5px;
+}
+
+body.night-mode #toggleView img {
+  filter: invert(100%);
+}
+
+body.night-mode .user-options {
+  background-color: #1f2937;
+  border-color: #374151;
+}
+
+body.night-mode .user-name {
+  color: #f9fafb;
+}
+
+body.night-mode .user-email {
+  color: #9ca3af;
+  border-bottom-color: #374151;
+}
+
+body.night-mode .user-options a {
+  color: #e5e7eb;
+}
+
+body.night-mode .user-options a:hover {
+  background-color: #374151;
+}
+
+body.night-mode {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+body.night-mode .nav-links a {
+  color: #e2e8f0;
+}
+
+/* nav link menu */
+body.night-mode #menu a {
+  color: #f1f5f9;
+}
+
+body.night-mode .centeredContainer {
+  background-color: #0b1120;
+}
+
+/* nav link menu end */
+
+/* Login button in night mode */
+body.night-mode #loginNavBtn {
+  color: #0f172a;
+  background: linear-gradient(135deg, #78b5f1, #38bdf8);
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+}
+
+body.night-mode #loginNavBtn:hover {
+  background: linear-gradient(135deg, #38bdf8, #78b5f1);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+}
+
+body.night-mode .userBtn {
+  background-color: #1e293b;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+body.night-mode .userBtn img.is-default-icon {
+  filter: invert(100%);
+}
+
+/*Registration btn end*/
+
+/*game card in night mode*/
+
+body.night-mode {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+body.night-mode .game-card-content {
+  background-color: #333;
+}
+
+body.night-mode .game-card h3,
+body.night-mode .game-card-content h3 {
+  color: #ddd;
+}
+
+body.night-mode .game-card p,
+body.night-mode .game-card-content p {
+  color: #bbb;
+}
+
+body.night-mode .game-card {
+  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+}
+
+body.night-mode .game-card:hover {
+  box-shadow: 0 0 15px 5px rgba(0, 247, 255, 0.459);
+}
+
+/*game card in night mode End*/
+
+/* Logo */
+nav {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "left center right"
+    "content content content";
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  /* Add padding for better spacing */
+}
+
+.col-left {
+  grid-area: left;
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  position: absolute;
+}
+
+.col-center {
+  grid-area: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.col-right {
+  grid-area: right;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.col-left {
+  height: 100px;
+  display: flex;
+  /* Added to make it flex container */
+  align-items: center;
+  /* Vertically center the image */
+  justify-content: flex-start;
+  /* Align logos to the start */
+  position: relative;
+  padding-left: 10px;
+  /* add some padding to the left */
+}
+
+.col-left img {
+  width: 120px;
+  margin-right: 10px
+}
+
+#gamepad-logo {
+  position: absolute;
+  transition: transform 0.2s ease-in-out;
+}
+
+#gamezone-logo {
+  position: relative;
+
+}
+
+#gamezone-logo:hover #gamepad-logo {
+  transform: rotate(10deg);
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Search bar */
+.search-bar {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  margin: 20px 20px;
+}
+
+.search-bar input {
+  font-size: 18px;
+  flex-grow: 1;
+  padding: 15px 15px;
+  font-family: cursive;
+  border-radius: 0px;
+  border-color: green;
+  border-top-left-radius: 50px;
+  border-bottom-left-radius: 50px;
+}
+
+.clear-button {
+  position: absolute;
+  top: 50%;
+  right: 60px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 32px;
+  text-shadow: 1px 1px rgb(255, 255, 255);
+
+  color: #000000;
+  display: none;
+  /* Initially hidden */
+}
+
+#search-btn {
+  padding: 15px 15px;
+  fill: white;
+  border: green;
+  background-color: green;
+  border-top-right-radius: 50px;
+  border-bottom-right-radius: 50px;
+
+}
+
+#search-btn img {
+  filter: invert(100%);
+}
+
+/* Search bar end */
+/* Suggestion box */
+
+#suggestions-box {
+  position: absolute;
+  top: 105%;
+  /* Slightly lower to avoid overlapping */
+  left: 0;
+  width: calc(100% - 2px);
+  /* Adjust width to account for border */
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  /* Lighter border */
+  border-top: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  /* More subtle shadow */
+  display: none;
+  z-index: 10;
+  border-radius: 4px;
+  /* Rounded corners */
+  overflow: hidden;
+  /* Prevent content overflow */
+}
+
+#suggestions-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#suggestions-list li {
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  /* Smooth hover effect */
+  font-size: 14px;
+  /* Adjust font size for readability */
+  color: #333;
+  /* Darker text */
+}
+
+#suggestions-list li:hover {
+  background-color: #f0f0f0;
+  /* Light gray hover */
+}
+
+#suggestions-list li:active {
+  background-color: #e0e0e0;
+  /* Slightly darker gray on click */
+}
+
+#suggestions-list li:last-child {
+  border-bottom: none;
+  /* Remove border from last item */
+}
+
+/* Suggestion box End */
+
+
+#loginNavBtn {
+  text-decoration: none;
+  color: white;
+  /* Change text color to white for better contrast */
+  padding: 12px 25px;
+  /* Increase padding for a larger button */
+  margin: 0 10px;
+  border-radius: 50px;
+  /* Make it a pill-shaped button */
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  /* Add a gradient background */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  /* Add a subtle shadow */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 600;
+  /* Make the text bolder */
+  font-size: 1.1em;
+  /* Increase font size */
+}
+
+#loginNavBtn:hover {
+  transform: translateY(-5px);
+  /* Lift the button slightly on hover */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  /* Increase shadow on hover */
+  background: linear-gradient(135deg, #2980b9, #3498db);
+  /* Reverse the gradient on hover */
+}
+
+/* Optional: Add a subtle animation on focus (when clicked) */
+#loginNavBtn:focus {
+  outline: none;
+  /* Remove default focus outline */
+  transform: scale(0.95);
+  /* Slightly scale down on click */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  /* Adjust shadow on click */
+}
+
+#loginNavBtn:active {
+  transform: scale(0.95);
+  /* Slightly scale down on click */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  /* Adjust shadow on click */
+}
+
+#menu a {
+  color: rgb(0, 0, 0);
+  font-weight: 550;
+}
+
+#menu a:hover {
+  background-color: #007bff;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #0f172a;
+  padding: 9px 14px;
+  margin: 0 4px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  text-align: center;
+}
+
+.nav-links a:hover {
+  background-color: #007bff;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.18);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.hamburger span {
+  display: block;
+  background: black;
+  width: 30px;
+  height: 3px;
+  margin: 4px 0;
+  border-radius: 2px;
+}
+
+/* Improved Night Mode Toggle Slider */
+#night-mode-button {
+  cursor: pointer;
+  padding: 0;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 68px;
+  height: 34px;
+  margin: 0 10px;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  border: 1px solid rgba(14, 165, 233, 0.35);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  border-radius: 50%;
+  left: 3px;
+  top: 3px;
+  z-index: 2;
+  background: linear-gradient(135deg, #ffffff, #f1f5f9);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.32);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease;
+}
+
+.sun svg {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  transform: translateY(-50%) scale(1);
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  opacity: 1;
+}
+
+.moon svg {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%) scale(0.85);
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  opacity: 0.45;
+}
+
+.input:checked + .slider {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.input:focus-visible + .slider {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.input:checked + .slider:before {
+  transform: translateX(34px);
+  background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+}
+
+.input:checked + .slider .sun svg {
+  opacity: 0.35;
+  transform: translateY(-50%) scale(0.82);
+}
+
+.input:checked + .slider .moon svg {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* Mobile View - Responsive Styles */
+@media (max-width: 768px) {
+  body.night-mode #menu a {
+    color: #f1f5f9;
+    font-weight: 550;
+  }
+
+  body.night-mode #loginNavBtn {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    /* Increase shadow on hover */
+    background: linear-gradient(135deg, #2980b9, #3498db);
+  }
+
+  body.night-mode #loginNavBtn:hover {
+    color: rgb(255, 255, 255);
+    transform: translateY(-5px);
+    /* Lift the button slightly on hover */
+    box-shadow: 0 8px 20px rgba(180, 180, 180, 0.4);
+    /* Increase shadow on hover */
+    background: linear-gradient(135deg, #2980b9, #3498db);
+    /* Reverse the gradient on hover */
+  }
+
+
+
+  /* logo */
+
+  nav {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "left"
+      "center"
+      "right"
+      "content";
+    padding: 5px;
+    align-items: stretch;
+  }
+
+
+  .col-left {
+    display: flex;
+    /* Ensure flexbox is used */
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    /* Explicitly set width */
+    min-width: 100px;
+  }
+
+  .col-center,
+  .col-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .col-left img {
+    width: 120px;
+  }
+
+  /* logo end */
+
+  .nav-links {
+    display: none;
+    /* Hide links by default */
+    flex-direction: column;
+    width: 220px;
+    padding: 15px;
+    position: absolute;
+    /* Changed to absolute for proper positioning */
+    top: 280px;
+    right: auto;
+    /* Remove the right alignment */
+    left: 50%;
+    /* Position the left edge at the center */
+    transform: translateX(-50%);
+    /* Center the menu precisely */
+    background-color: rgb(184, 184, 184);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Changed shadow to a more general color */
+    z-index: 10;
+    border-top: 1px solid #eee;
+    border-radius: 8px;
+    /* Added border-radius for a smoother look */
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links a {
+    margin: 10px 0;
+    color: red;
+
+  }
+
+  .hamburger {
+    display: flex;
+    /* Show hamburger on mobile */
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    /* Add transition for smooth hover effect */
+  }
+
+  .hamburger:hover {
+    opacity: .7;
+    /* Or, you can add other hover effects like: */
+    /* transform: scale(1.1); /* Slightly enlarge on hover */
+    /* background-color: rgba(0, 0, 0, 0.1); /* Add a subtle background color */
+  }
+
+  .hamburger span {
+    background-color: #1e88e5;
+    /* Medium blue hamburger lines */
+    transition: all 0.3s ease;
+  }
+
+
+  .nav-links.active {
+    display: flex;
+    /* Show menu when active class is present */
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: translateY(12px) rotate(65deg);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: translateY(-11px) rotate(-65deg);
+  }
+
+
+
+
+
+
+  .age-filter {
+    flex-direction: column;
+    /* Stack label and select vertically */
+    align-items: center;
+    /* Center items horizontally in column layout */
+    width: 95%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+
+
+}
+
+/* user profile font changing */
+
+.time-details p {
+  color: #ffffff;
+  margin: 5px;
+  font-family: 'VeniteFont', sans-serif;
+}
+
+/* user profile font changing end */
+
+@media (max-width: 1034px) {
+  nav {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "left"
+      "center"
+      "right"
+      "content";
+    padding: 5px;
+    align-items: stretch;
+  }
+
+
+  .col-left {
+    display: flex;
+    /* Ensure flexbox is used */
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    /* Explicitly set width */
+    min-width: 100px;
+  }
+
+  .col-center,
+  .col-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .col-left img {
+    width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .col-left a img {
+    width: 120px;
+    /* Further adjust logo size */
+  }
+
+  .nav-links {
+    display: none;
+    /* Hide links by default */
+    flex-direction: column;
+    width: 220px;
+    padding: 15px;
+    position: absolute;
+    /* Changed to absolute for proper positioning */
+    top: 260px;
+    right: auto;
+    /* Remove the right alignment */
+    left: 50%;
+    /* Position the left edge at the center */
+    transform: translateX(-50%);
+    /* Center the menu precisely */
+    background-color: rgb(184, 184, 184);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Changed shadow to a more general color */
+    z-index: 10;
+    border-top: 1px solid #eee;
+    border-radius: 8px;
+    /* Added border-radius for a smoother look */
+  }
+
+  body.night-mode .nav-links {
+    background-color: #1e293b;
+    border-top-color: #334155;
+  }
+
+  body.night-mode #menu a {
+    color: #f1f5f9;
+    font-weight: 550;
+  }
+
+  body.night-mode #loginNavBtn {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    /* Increase shadow on hover */
+    background: linear-gradient(135deg, #2980b9, #3498db);
+  }
+
+  body.night-mode #loginNavBtn:hover {
+    color: rgb(255, 255, 255);
+    transform: translateY(-5px);
+    /* Lift the button slightly on hover */
+    box-shadow: 0 8px 20px rgba(180, 180, 180, 0.4);
+    /* Increase shadow on hover */
+    background: linear-gradient(135deg, #2980b9, #3498db);
+    /* Reverse the gradient on hover */
+  }
+}
+
+@media (max-width: 300px) and (min-width: 150px) {
+
+  /* Search Bar Adjustments */
+  .search-bar {
+    margin: 10px 5px;
+  }
+
+  .search-bar input {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  #search-btn {
+    padding: 8px 10px;
+  }
+
+  .clear-button {
+    right: 5px;
+    font-size: 20px;
+  }
+
+  /* Center Text Adjustments */
+  .center-text {
+    padding: 15px 0;
+  }
+
+  #welcome-text {
+    font-size: 28px;
+  }
+
+  #about-text {
+    font-size: 14px;
+  }
+
+  .sparkle {
+    width: 10px;
+    height: 10px;
+  }
+
+  .trail {
+    width: 5px;
+    height: 5px;
+  }
+
+  .cursor {
+    width: 10px;
+    height: 10px;
+    border: 1px solid rgba(40, 205, 255, 0.993);
+  }
+
+
+
+
+  /* Available Text & Filters Adjustments */
+  #available-text {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  #age-filter-text,
+  #age-filter {
+    font-size: small;
+  }
+
+
+  /* Game Container Adjustments */
+  #gameContainer {
+    padding: 10px;
+    margin: 0px 20px;
+    gap: 10px;
+  }
+
+  .game-card {
+    width: 100%;
+    /* Use 100% width */
+    max-width: 250px;
+    /* Optional: set a max-width */
+    margin: 0 auto;
+    /* Center the cards */
+  }
+
+  .game-card img {
+    height: 150px;
+  }
+
+  .game-card h3 {
+    font-size: 1.2em;
+  }
+
+  .game-card p {
+    font-size: 0.8em;
+  }
+
+  /* Video Popup Adjustments */
+  #video-popup-content {
+    max-width: 90%;
+    max-height: 300px;
+  }
+
+  #player {
+    width: 100%;
+    height: 200px;
+  }
+
+  /* Middle Text */
+  .text {
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+}
+
+
+/* 2x2 design */
+
+/* 375px to 301px */
+@media (max-width: 375px) {
+  .game-card.grid-view {
+    max-width: calc(149px - (375px - 100vw) / 2);
+  }
+}
+
+@media (max-width: 300px) {
+  .game-card.grid-view {
+    max-width: calc(90px - (300px - 100vw) * (60/105));
+  }
+}
+
+/* 2x2 design */
+/* Mobile View End */
+
+/* Imp Texts */
+
+.center-text {
+  text-align: center;
+  padding: 30px 0px;
+  margin: 0;
+  background: linear-gradient(135deg, #56d8e1, #2ba6c1, #0179a7);
+  /* Gradient background */
+  text-align: center;
+  color: white;
+  /* Default text color on the banner */
+  position: relative;
+  /* For positioning the image */
+  overflow: hidden;
+  /* Hide overflowing image parts */
+  transition: background-color 0.3s ease;
+  height: 100%;
+  /*added height example*/
+  width: 100%;
+  /*added width example*/
+  box-sizing: border-box;
+  cursor: none;
+}
+
+
+
+#welcome-text {
+  color: rgb(255, 255, 255);
+  margin: 0;
+  margin-top: 5px;
+  font-family: "Anton", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 40px;
+  text-shadow: 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+
+}
+
+#gamezone-text {
+  color: #38b6ff
+}
+
+#about-text {
+
+  color: rgb(255, 255, 255);
+  text-shadow: 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
+  font-family: "Open Sans", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+  font-size: 18px;
+}
+
+.sparkle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.trail {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(to right, #fdfdfd48, #00eeff);
+  transition: transform 0.05s ease, opacity 0.1s ease, width 0.05s ease, height 0.05s ease;
+}
+
+.cursor {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: #04eeff;
+  border: 2px solid rgba(40, 205, 255, 0.993);
+  /* added blue border */
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  display: none;
+}
+
+/* Imp Texts End   */
+
+/* Available Games */
+
+/* Filter panel */
+#available-text {
+
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: "Open Sans", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+  font-size: 50px;
+}
+
+.center-filter {
+  text-align: center;
+
+}
+
+#age-filter-text {
+  font-size: large;
+}
+
+#age-filter {
+  font-size: large;
+}
+
+/* Filter panel Ends */
+
+
+#view-icon-text {
+  font-size: 18px;
+  font-weight: 500;
+  margin-left: 60px;
+  /* Add some space between label and button */
+}
+
+#detailIcon {
+  width: 24px;
+  /* Consistent image size */
+  height: 24px;
+  /* Consistent image size */
+  display: block;
+  /* Ensure no extra spacing */
+}
+
+#gridIcon {
+  width: 24px;
+  /* Consistent image size */
+  height: 24px;
+  /* Consistent image size */
+  display: block;
+  /* Ensure no extra spacing */
+}
+
+#viewControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Center horizontally */
+  margin: 0px auto;
+  /* Add more margin for better spacing */
+}
+
+#toggleView {
+  margin-left: 10px;
+
+  background: #ffffff;
+  /* Light background */
+  border: 0px;
+  /* Subtle border */
+  padding: 4px 8px;
+  /* Padding for button */
+  cursor: pointer;
+  display: flex;
+  /* Use flex to center the image */
+  align-items: center;
+  justify-content: center;
+}
+
+#toggleView:hover {
+  background-color: #bebebe;
+  border-radius: 5px;
+}
+
+/* Style for the filter section */
+.center-filter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  /* Allow items to wrap on smaller screens */
+  margin: 20px auto;
+  /* Add more margin for better spacing */
+}
+
+.center-filter label,
+.center-filter select {
+  margin: 5px;
+  /* Add some margin around labels and select */
+}
+
+/* View grid end */
+
+#gameContainer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* Center the cards */
+  gap: 20px;
+  /* Spacing between cards */
+  padding: 20px;
+}
+
+/* game card fonts */
+.game-card h3 {
+  margin-top: 0;
+  font-size: 2.2em;
+  color: #333;
+}
+
+.game-card p {
+  font-size: 1.9em;
+  color: #666;
+  line-height: 1.4;
+  font-family: "Raleway", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+/*fonts end*/
+.game-card {
+  width: 300px;
+  /* Adjust as needed */
+  border-radius: 8px;
+  overflow: hidden;
+  /* Hide overflowing image */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  /* Add a subtle shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /*Smooth transition back to normal*/
+}
+
+.game-card:hover {
+  transform: scale(1.05);
+  /* Slightly enlarge on hover */
+  box-shadow: 0 0 15px 5px rgba(38, 203, 253, 0.26);
+  /* Blue glowing shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* Smooth transition */
+}
+
+.game-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+  /* Prevent image from creating extra space */
+  border-radius: 8px 8px 0 0;
+  /* Rounded top corners */
+}
+
+.game-card-content {
+  padding: 15px;
+  background-color: #f8f8f8;
+  /* Light background for content */
+  border-radius: 0 0 8px 8px;
+  /* Rounded bottom corners */
+
+}
+
+.game-card h3 {
+  margin-top: 0;
+  /* Remove default margin */
+  font-size: 1.2em;
+  color: #333;
+  /* Darker title color */
+}
+
+.game-card p {
+  font-size: 0.9em;
+  color: #666;
+  /* Lighter description color */
+  line-height: 1.4;
+  /* Improve readability */
+}
+
+/* Grid View Specific Styles */
+.game-card.grid-view {
+  width: 150px;
+  position: relative;
+}
+
+.game-card.grid-view img {
+  height: 200px;
+  border-radius: 8px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.game-card.grid-view .game-card-content {
+  display: none;
+}
+
+.game-card.grid-view .game-title-overlay {
+  position: absolute;
+  font-size: 16px;
+  text-align: center;
+  bottom: 0px;
+  width: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  /* Move it down initially */
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+  display: none;
+  white-space: nowrap;
+  opacity: 0;
+  /* Make it transparent initially */
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  /* Add transition */
+}
+
+.game-card.grid-view:hover .game-title-overlay {
+  display: block;
+  transform: translateX(-50%) translateY(0);
+  /* Move it to its final position */
+  opacity: 1;
+  /* Make it visible */
+}
+
+/* Detail View Specific Styles */
+.game-card.detail-view {
+  width: 300px;
+}
+
+.game-card.detail-view img {
+  height: 400px;
+  border-radius: 8px 8px 0 0;
+  width: 100%;
+  object-fit: cover;
+}
+
+.game-card.detail-view .game-card-content {
+  display: block;
+}
+
+/* Hide title overlay in detail view */
+.game-card.detail-view .game-title-overlay {
+  display: none;
+}
+
+.game-card.grid-view.hover-effect .game-title-overlay {
+  display: block;
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* view end */
+
+
+#video-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 95vw;
+  max-height: 92vh;
+}
+
+#video-popup-content {
+  position: relative;
+  background-color: #111827;
+  color: #f8fafc;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 900px;
+  width: min(880px, 88vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.site-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 36px;
+}
+
+.site-popup-title {
+  font-weight: 700;
+  font-size: 1.05em;
+}
+
+.site-popup-open-link {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+.site-popup-open-link:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+.site-popup-frame {
+  width: 100%;
+  height: min(520px, 68vh);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  background: #0b0f17;
+}
+
+#player {
+  width: 100%;
+  max-width: 854px;
+}
+
+#close-button {
+  color: #e2e8f0;
+  background: none;
+  border: none;
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#close-button:hover {
+  color: #ffffff;
+}
+
+.add-game-container {
+  background-color: white;
+  padding: 24px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  width: min(440px, 90vw);
+  margin: 20px auto;
+}
+
+body.night-mode .add-game-container {
+  background-color: rgb(46, 41, 41);
+  color: #f3f4f6;
+}
+
+.add-game-container h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.add-game-container textarea,
+.add-game-container select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+body.night-mode .add-game-container textarea,
+body.night-mode .add-game-container select {
+  background-color: rgb(83, 87, 90);
+  color: white;
+  border-color: rgb(58, 56, 56);
+}
+
+.add-game-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-game-checkbox-row input[type="checkbox"] {
+  width: auto;
+}
+
+.add-game-checkbox-row label {
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.add-game-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.add-game-submit-btn {
+  flex: 1;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-game-submit-btn:hover {
+  background-color: #45a049;
+}
+
+.add-game-cancel-btn {
+  padding: 10px 16px;
+  background-color: #6b7280;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.add-game-cancel-btn:hover {
+  background-color: #4b5563;
+}
+
+.game-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.play-site-btn {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85em;
+  font-weight: 600;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.play-site-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.remove-custom-game-btn {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: none;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 0.85em;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.remove-custom-game-btn:hover {
+  background-color: #b91c1c;
+}
+
+.text {
+  background-color: #000;
+  color: white;
+  font-size: 16px;
+  padding: 16px 32px;
+}
+
+/* Available Games Ends */
+
+/* Footer */
+footer {
+  background-color: #222;
+  /* Darker background */
+  color: #ddd;
+  /* Lighter text for contrast */
+  padding: 30px 0;
+  /* Add padding */
+  text-align: center;
+  /* Center the content */
+  border-top: 1px solid #333;
+  /* Optional: Add a subtle border */
+}
+
+footer .container {
+  max-width: 1200px;
+  /* Limit the container width */
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+footer .copyright-box {
+  margin-top: 20px;
+}
+
+footer .copyright {
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Optional: Add a subtle animation on hover for the copyright text */
+footer .copyright:hover {
+  color: #fff;
+  /* Lighter color on hover */
+  transition: color 0.3s ease;
+}
+
+footer .social-icons {
+  margin-top: 20px;
+}
+
+footer .social-icons a {
+  display: inline-block;
+  margin: 0 10px;
+  color: #ddd;
+  font-size: 20px;
+  /* Adjust size as needed */
+  transition: color 0.3s ease;
+}
+
+footer .social-icons a:hover {
+  color: #007bff;
+  /* Highlight color on hover */
+}
+
+.footer-links {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.footer-links a {
+  color: #93c5fd;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+/* Catalog heading + inline edit */
+.catalog-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.inline-owner-edit-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.inline-owner-edit-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+body.night-mode .inline-owner-edit-btn {
+  color: #93c5fd;
+  border-color: #60a5fa;
+  background: rgba(59, 130, 246, 0.16);
+}
+
+.center-text .inline-owner-edit-btn {
+  margin-top: 12px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+
+.owner-edit-card-btn {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.owner-edit-card-btn:hover {
+  background: #1e293b;
+}
+
+/* Owner Top Studio Bar */
+.owner-bar {
+  background: #0f172a;
+  color: #f8fafc;
+  border-bottom: 1px solid #334155;
+  padding: 10px 18px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.owner-bar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.owner-bar-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.owner-bar-title {
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.owner-bar-email {
+  color: #94a3b8;
+  font-size: 0.82rem;
+}
+
+.owner-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.owner-bar-btn {
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f8fafc;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.owner-bar-btn:hover {
+  background: #334155;
+}
+
+.owner-bar-btn.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.owner-bar-btn.primary:hover {
+  background: #1d4ed8;
+}
+
+.owner-bar-btn.danger {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+/* Owner Editable Dashboard */
+.place-for-owner-dashboard {
+  width: 100%;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.owner-dashboard {
+  max-width: 1120px;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body.night-mode .owner-dashboard {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-color: #1e293b;
+}
+
+.owner-dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 20px;
+}
+
+body.night-mode .owner-dash-header {
+  border-bottom-color: #1e293b;
+}
+
+.owner-dash-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.45rem;
+}
+
+.owner-dash-subtitle {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+body.night-mode .owner-dash-subtitle {
+  color: #94a3b8;
+}
+
+.owner-dash-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 4px;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+body.night-mode .owner-dash-tabs {
+  background: #1e293b;
+}
+
+.owner-dash-tab {
+  border: none;
+  background: transparent;
+  color: #475569;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.night-mode .owner-dash-tab {
+  color: #94a3b8;
+}
+
+.owner-dash-tab.active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+body.night-mode .owner-dash-tab.active {
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.owner-dash-feedback {
+  display: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.owner-dash-feedback.success {
+  display: block;
+  background: rgba(22, 163, 74, 0.14);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  color: #15803d;
+}
+
+.owner-dash-feedback.error {
+  display: block;
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  color: #b91c1c;
+}
+
+body.night-mode .owner-dash-feedback.success {
+  color: #86efac;
+}
+
+body.night-mode .owner-dash-feedback.error {
+  color: #fca5a5;
+}
+
+.owner-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.owner-form-full {
+  grid-column: 1 / -1;
+}
+
+.owner-field label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+body.night-mode .owner-field label {
+  color: #cbd5e1;
+}
+
+.owner-field input,
+.owner-field textarea,
+.owner-field select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+}
+
+body.night-mode .owner-field input,
+body.night-mode .owner-field textarea,
+body.night-mode .owner-field select {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+.owner-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.owner-primary-btn {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.owner-primary-btn:hover {
+  background: #1d4ed8;
+}
+
+.owner-secondary-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body.night-mode .owner-secondary-btn {
+  border-color: #334155;
+}
+
+.owner-table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+body.night-mode .owner-table-wrap {
+  border-color: #1e293b;
+}
+
+.owner-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.owner-table th,
+.owner-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+body.night-mode .owner-table th,
+body.night-mode .owner-table td {
+  border-bottom-color: #1e293b;
+}
+
+.owner-table th {
+  font-size: 0.78rem;
+  color: #64748b;
+  font-weight: 700;
+  background: #f8fafc;
+}
+
+body.night-mode .owner-table th {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+.owner-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.owner-mini-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.owner-mini-btn.danger {
+  border-color: rgba(220, 38, 38, 0.4);
+  color: #dc2626;
+}
+
+body.night-mode .owner-mini-btn {
+  border-color: #334155;
+}
+
+/* Dedicated Ad Slots */
+.gz-ad-section {
+  width: 100%;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+}
+
+.gz-ad-slot {
+  width: 100%;
+  max-width: 970px;
+  min-height: 96px;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+body.night-mode .gz-ad-slot {
+  background: #111827;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+.gz-ad-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+body.night-mode .gz-ad-meta {
+  color: #94a3b8;
+}
+
+.gz-ad-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.gz-ad-headline {
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin: 0;
+}
+
+.gz-ad-copy {
+  font-size: 0.84rem;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.gz-ad-cta {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .owner-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Differentiate GameZone Web Games vs PC Games & Live Hover Preview */
+.catalog-type-tabs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  margin: 12px auto 4px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-wrap: wrap;
+}
+
+body.night-mode .catalog-type-tabs {
+  background: #1e293b;
+}
+
+.catalog-type-tab {
+  border: none;
+  background: transparent;
+  color: #334155;
+  padding: 8px 16px;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.catalog-type-tab:hover {
+  color: #0f172a;
+}
+
+.catalog-type-tab.active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+body.night-mode .catalog-type-tab {
+  color: #94a3b8;
+}
+
+body.night-mode .catalog-type-tab:hover {
+  color: #f8fafc;
+}
+
+body.night-mode .catalog-type-tab.active {
+  background: #0f172a;
+  color: #38bdf8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.game-card--web {
+  border-top: 3px solid #2563eb;
+}
+
+.game-card--pc {
+  border-top: 3px solid #64748b;
+}
+
+body.night-mode .game-card--web {
+  border-top-color: #38bdf8;
+}
+
+body.night-mode .game-card--pc {
+  border-top-color: #475569;
+}
+
+.game-type-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.game-card--web .game-type-kicker {
+  color: #1d4ed8;
+}
+
+.game-card--pc .game-type-kicker {
+  color: #64748b;
+}
+
+body.night-mode .game-card--web .game-type-kicker {
+  color: #38bdf8;
+}
+
+body.night-mode .game-card--pc .game-type-kicker {
+  color: #94a3b8;
+}
+
+.game-card-media {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #0b1120;
+  border-radius: 6px 6px 0 0;
+}
+
+.game-card.grid-view .game-card-media {
+  height: 200px;
+  border-radius: 6px;
+}
+
+.game-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.game-card--web:hover .game-card-media img {
+  transform: scale(1.03);
+}
+
+.live-web-preview {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: #090d16;
+  transition: opacity 0.25s ease;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.game-card--web.is-preview-active .live-web-preview {
+  opacity: 1;
+}
+
+.live-web-preview-frame {
+  width: 250%;
+  height: 250%;
+  border: 0;
+  transform: scale(0.4);
+  transform-origin: top left;
+  pointer-events: none;
+  background: #090d16;
+}
+
+.live-web-preview-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0) 100%);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.live-web-preview-status {
+  color: #38bdf8;
+}
+
+.game-card.grid-view .live-web-preview-bar {
+  font-size: 0.65rem;
+  padding: 4px 6px;
+}
+/* Footer Ends */
