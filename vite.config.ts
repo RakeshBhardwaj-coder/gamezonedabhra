@@ -1,6 +1,9 @@
 import fs from 'fs';
 import path from 'path';
+import {fileURLToPath} from 'url';
 import {defineConfig} from 'vite';
+
+const configDir = path.dirname(fileURLToPath(import.meta.url));
 
 const STATIC_ENTRIES = [
   'account',
@@ -13,8 +16,8 @@ const STATIC_ENTRIES = [
 ];
 
 export default defineConfig(() => {
-  const publicRoot = path.resolve(__dirname, 'public');
-  const outDir = path.resolve(__dirname, 'dist');
+  const publicRoot = path.resolve(configDir, 'public');
+  const outDir = path.resolve(configDir, 'dist');
 
   return {
     root: publicRoot,
