@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="gamezone, GameZone, GAMEZONE, gamzon, gamzone, pc games, all pc games, free pc games, rakeshbhardwaj, gamezonetournament, tounnament, makemoney, winprizes, gametomoney, makemoneyplayinggames, playpcgames, free-to-play,gamezonedabhara,rakeshbhardwaj,gamezonedabhara rakeshbhardwaj gamezone">
+  <meta name="description" content="This contains all pc games you are willing to play. Watch game trailers, launch web games, and explore GameZone Games.">
+  <title>GameZone : All PC games you want to play!</title>
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/gamezone_favicon-l-58P2TJ.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+
+  <!-- Google Search Console & AdSense -->
+  <meta name="google-site-verification" content="M_h211q3yYFkx9JPgi65LdrzDO3qa4kc150DsU_2lfI" />
+  <meta name="google-adsense-account" content="ca-pub-4868529078599636">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4868529078599636" crossorigin="anonymous"></script>
+  <script type="module" crossorigin src="/assets/index-BQDShC4n.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-ISlpVFmu.css">
+</head>
+
+<body>
+  <button class="pageup-btn hidden" id="pageUpButton" aria-label="Scroll to top">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB10lEQVR4nMVWS05CMRQ9RCLiHsQga8CBYeBMITh3AQJ7QHQXoiSIKzAYlqEYZ6xAURyKAxlIzSXnJddaaPkknuTl5d2e9vT2fvoAPxIACgAaAB4B9AGM+O7SnidvIcQBVLig4TMG8Aagx/dYjQmvzHnB2AbwxAVk9016Ze96g/YmeYZep0JEdgEMOOkWQDpwc2kAbc4Tb7M+TwY8kiqAGOZDDMCpOmKnZ3F1XFXPYseeTdTUMf6JWUUd17RFxF4nr+7h3ZFX0gMJZs3XjJhoERMglmGCvOgkKnBicw4REyDWIucwMjRoKHhEhpbI0CNW5PhlZJAK/2Zd2NAiOUsoZ4nZSDIDHyLDK9PRBVnkE8C++jZ8BHsAPtS3jXfGaYIR24oLkSeYIgTlmQs9JtkEfRaqC1pkmpCL5/RoVowQKOTCph2jqxlZt4zQEXkXkSFPw/WKhW7IO7A7gyTFzoqEMqozrOuBMie3PQ0zRCgGoEPOiT0YZ7c1bPXL4JzrSJKtuQgpdUXXFryPztR9tDWLnCXJsNX7YqZj0gm9YbVn0TGO2IWLjjpL0t5S/wxdnyeumJWYNToB9F+QUc8zA++MSQgkNeU+kaKWChfhKG3veQVInfxK4X/DD6fQvzje83l0AAAAAElFTkSuQmCC" alt="Scroll to Top">
+  </button>
+
+  <!-- Owner Quick Control Bar (visible only when signed in as verified owner) -->
+  <div id="ownerBar" class="owner-bar" style="display: none;">
+    <div class="owner-bar-inner">
+      <div class="owner-bar-identity">
+        <span class="owner-bar-title">Owner Studio</span>
+        <span class="owner-bar-email" id="ownerBarEmail"></span>
+      </div>
+      <div class="owner-bar-actions">
+        <button type="button" id="ownerOpenDashboardBtn" class="owner-bar-btn primary">Owner Dashboard</button>
+        <button type="button" id="ownerEditHeroBtn" class="owner-bar-btn">Edit Hero &amp; Site</button>
+        <button type="button" id="ownerEditAdsBtn" class="owner-bar-btn">Manage Ads</button>
+        <button type="button" id="ownerSignOutBtn" class="owner-bar-btn danger">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navbar -->
+  <nav>
+    <div class="col-left">
+      <a href="index.html">
+        <div class="logo">
+          <div id="gamepad-logo">
+            <img src="/assets/gamepad2-mesGrYvQ.png" alt="GameZone Logo">
+          </div>
+          <div id="gamezone-logo">
+            <img src="/assets/Gamezonetext-3LZt2_dM.png" alt="GameZone Logo">
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="col-center">
+      <div class="search-bar">
+        <input type="text" placeholder="Search..." id="search-input">
+        <button class="clear-button" id="clear-button" aria-label="Clear search">&times;</button>
+        <button id="search-btn" aria-label="Search games">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB80lEQVR4nO2YwU5TURCGv25wIQRYqFCfAkp3jdU3QATCEyi8A3RJwBeQGDWprtgTrK+gQOANqsYKIaGJlAVsINP8Jo2Jhno799w259uc5DadOX/vmX/mFCKRSCQSCcsIsAB8APaBBnCpdQ94D8wDw2SUcWATaAK7wHNgGpgEhrQW9Nw+PwM2gDEyxDxwAmxpw7chD7zW9+YITA6oAHVg6j9j2Fv7CqwqXhAqwGfgQcI4E8AXiQlynOo9ENEpxuI9JeXCPklwnP6GmcExMEpKvAReOcU2A1gnpT7R7MKduiUva3bvM4vAjnOOj8Az5xztjm1NzZNloOqcgwN5vyczsmNXfsoqPbE6+eGcoz0A2uzkyR3lcaXh6Fi/eag378qeGpd3jRw652jfJ14451gB3qUxY9l9wpNPwJJzjnbHbcpZvOrjNK15a0MzkQdvFT8VxjT9FhyK3NzqPikyp/tDr5qjxfkGzBKANY0SScVMyNatCZYJQE7X03qC+cuO03eJuAZaocSg43AsA8h34U5vVBOz2nwrC2JGdbMza65pFC9K2JDWop7XZLH2P9i9jhiZEWPc1aWoqvqxKfZKv/yROvbSP/pEpsQkpQT8kpgL4Al9LuY8iskgpUF6M4//MIBHDIiYBn1OWY13O/RGIpFIJDLY3AAJgXSVnOyU7AAAAABJRU5ErkJggg==" width="25px" alt="Search">
+        </button>
+
+        <div id="suggestions-box">
+          <ul id="suggestions-list"></ul>
+        </div>
+      </div>
+    </div>
+    <!-- Search Bar End -->
+
+    <!-- Menu Bar & Account Controls -->
+    <div class="col-right">
+      <div class="hamburger" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div class="nav-links" id="menu">
+        <a id="home" href="#">Home</a>
+        <a id="gamezone-games" href="#">GameZone Games</a>
+        <a id="addGameNavBtn" href="#">Add Game</a>
+        <a id="loginNavBtn" href="#">Login</a>
+
+        <label class="switch" id="night-mode-button" title="Toggle Night Mode">
+          <input type="checkbox" class="input" id="nightModeCheckbox" aria-label="Toggle night mode">
+          <span class="slider">
+            <span class="sun" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <g fill="#ffd43b">
+                  <circle r="4.5" cy="12" cx="12"></circle>
+                  <path d="m21 13h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 0 2zm-17 0h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 0 2zm13.66-5.66a1 1 0 0 1 -.66-.29 1 1 0 0 1 0-1.41l.71-.71a1 1 0 1 1 1.41 1.41l-.71.71a1 1 0 0 1 -.75.29zm-12.02 12.02a1 1 0 0 1 -.71-.29 1 1 0 0 1 0-1.41l.71-.66a1 1 0 0 1 1.41 1.41l-.71.71a1 1 0 0 1 -.7.24zm6.36-14.36a1 1 0 0 1 -1-1v-1a1 1 0 0 1 2 0v1a1 1 0 0 1 -1 1zm0 17a1 1 0 0 1 -1-1v-1a1 1 0 0 1 2 0v1a1 1 0 0 1 -1 1zm-5.66-14.66a1 1 0 0 1 -.7-.29l-.71-.71a1 1 0 0 1 1.41-1.41l.71.71a1 1 0 0 1 0 1.41 1 1 0 0 1 -.71.29zm12.02 12.02a1 1 0 0 1 -.7-.29l-.66-.71a1 1 0 0 1 1.36-1.36l.71.71a1 1 0 0 1 0 1.41 1 1 0 0 1 -.71.24z"></path>
+                </g>
+              </svg>
+            </span>
+            <span class="moon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+                <path fill="#e2e8f0" d="m223.5 32c-123.5 0-223.5 100.3-223.5 224s100 224 223.5 224c60.6 0 115.5-24.2 155.8-63.4 5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6-96.9 0-175.5-78.8-175.5-176 0-65.8 36-123.1 89.3-153.3 6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path>
+              </svg>
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <!-- User Profile Icon (hidden when logged out; shows Google avatar or default user icon when logged in) -->
+      <div class="userProfileContainer" id="userProfileContainer" style="display: none;">
+        <button type="button" class="userBtn" id="userProfileTrigger" aria-label="Account menu">
+          <img id="userAvatarImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAACU0lEQVR4nO2XPU9UQRSGn2K1EQRDg9DKR2IhCNZKYmwg6P4XWYyWgoUWRkLpx0/QaAXrmlj6BxQ6FToiIawuWqzXnOSdZNzMnbn3RmNMeJNJbvY9Z+bM+ZyFY/xnmACWgdfAB+Crln03gQYw/jcOngVaQFZwmYEzf+LgE8A68FMbfwEeA4vyxikt+74OPJFMJp01oFb18DPAG232DbgLnC6gZzIrQMfzxmCVm7e0wa5CUBYXgI/a4y1wsozyuhQ/AyMBfkEGWgK29T0fkDPdHe31qOjhs4qfuX06wK9Eks/C1IuLCkdX30m0IpstiPsO3ATOai3ptyzHE6virFSjmPCyPZRwLint8F40xNkFejEA7IsfixlwS0JWaiG0xQ8HuGFxhzm6T8Wbt3LRlJDVdAgH4s3toYTLJBNCXfxmzIBtCY0nDAzdYlncRiK8WzEDDiXUn8Nf85KwoVuP6PAf4q7m6PYnQlTIAMODSBnej+gVMmA7EQKL417EgD3JVA5BM5KE82omxj8HLnvD6ArwQlw3pxfUEznyWy3bVPMx5FVArIxcIh5Ix8ezSA9JNqI73s1TeCnZ21UaERqfmXq+wzv9Zm5PYU6ypuNwr4j7HWY0jDre8HCPjD7ScNluOm64HSk3piiINW1io3SU6hj1xvHDMoo1LxT2ILlU4XC77SdvCpZ+mg16RnQ0Ui2ZUhhQzI+83l/6SeZQ00vG1f++yukGMKmc6NN3XZzL9q7cXvlR6uM88KrEs7xZ9PVTFmNqRJv6M9LWeq8SsyZzrvSux+Af4hcZWuMRIKzNjAAAAABJRU5ErkJggg==" alt="User Profile" referrerpolicy="no-referrer" class="is-default-icon">
+        </button>
+        <div class="user-options">
+          <div class="user-name">User</div>
+          <div class="user-email">example@gmail.com</div>
+          <a id="userProfile" href="#">Your Profile</a>
+          <a id="ownerDashboardOption" href="#" style="display: none;">Owner Dashboard</a>
+          <a id="userBtn" href="#">Switch / Login</a>
+          <a class="logout-option" id="logoutOption" href="#">Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- Nav Bar End -->
+
+  <div class="center-text">
+    <h2 id="welcome-text"><span id="welcome-prefix">Welcome to </span><span id="gamezone-text">GameZone!</span></h2>
+    <p id="about-text">Don't have a high-budget PC? No problem! Dive into the heart of true gaming at GameZone<br> right there in Bilaspur, Koni.</p>
+    <button type="button" id="inlineEditHeroBtn" class="inline-owner-edit-btn" style="display: none;">Edit Banner</button>
+  </div>
+  <div class="sparkle"></div>
+  <div class="cursor"></div>
+
+  <!-- Ad Slot 1: Top Leaderboard Banner -->
+  <section class="gz-ad-section" id="ad-section-top_banner" aria-label="Advertisement">
+    <div id="ad-slot-top_banner" class="gz-ad-slot"></div>
+  </section>
+
+  <div class="centeredContainer">
+    <!-- User Profile -->
+    <div id="place-for-user-profile" class="place-for-user-profile" style="display: none;"></div>
+
+    <!-- Owner Editable Dashboard -->
+    <div id="place-for-owner-dashboard" class="place-for-owner-dashboard" style="display: none;"></div>
+
+    <!-- Add Custom Game -->
+    <div id="place-for-add-game" class="place-for-add-game" style="display: none;"></div>
+
+    <!-- Available Games -->
+    <div id="all-games-place" class="all-games-place">
+      <div class="catalog-heading-row">
+        <h1 id="available-text">Available Games</h1>
+        <button type="button" id="inlineEditCatalogBtn" class="inline-owner-edit-btn" style="display: none;">Edit Section</button>
+      </div>
+
+      <div class="catalog-type-tabs" id="catalogTypeTabs" role="tablist" aria-label="Game platform filter">
+        <button type="button" class="catalog-type-tab active" data-type="all" role="tab" aria-selected="true">All Games</button>
+        <button type="button" class="catalog-type-tab" data-type="web" role="tab" aria-selected="false">GameZone Games (Web)</button>
+        <button type="button" class="catalog-type-tab" data-type="pc" role="tab" aria-selected="false">PC Games</button>
+      </div>
+
+      <div class="center-filter">
+        <label for="age-filter" id="age-filter-text">Filter by Age Rating:</label>
+        <select id="age-filter">
+          <option value="all">All games</option>
+          <option value="18">18+</option>
+          <option value="16">16+</option>
+          <option value="12">Child</option>
+        </select>
+      </div>
+
+      <div id="viewControls">
+        <label for="toggleView" id="view-icon-text">View:</label>
+        <button id="toggleView" type="button">
+          <img id="detailIcon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAAA0UlEQVR4nO2UQQ6CMBBF3wHUpe70BvUyCrr3QC68jED0FnoEt0Zd6ULTBMh0ElsIsCG8ZBKaHzr9nZ/CQA02QCoqqvNzFU7AV5RdFyyBGNjmZb/NH11rJWfVwK4L1mLzolYeXWqVHJiAA1PFQaRmYE814LAAMuCVX9HclZuTqSEnQvPFMBThkqdq8BCaL4ahCJekHgfG4yAUYWcGSe7k2MUM+kEM3IFdF5tPgJtI0Exorbyme5Wig9Aav6b2tG/V4ANM23pNx8BVNbgAozp33E9+hodW6XrC0aQAAAAASUVORK5CYII=" alt="Detail View">
+          <img id="gridIcon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAASklEQVR4nO3UMQoAMQwDQf//05vOED/AMkgD16RaOCVVEfFj6bsfsH3eEsCVX4B6hKgDptwC7N4B1CNEHTD5bWDyC0A9QlQBEX4e68RGyEaJlfIAAAAASUVORK5CYII=" alt="Grid View" style="display: none;">
+        </button>
+      </div>
+
+      <!-- Ad Slot 2: Mid-Catalog Banner -->
+      <section class="gz-ad-section" id="ad-section-mid_catalog" aria-label="Advertisement">
+        <div id="ad-slot-mid_catalog" class="gz-ad-slot"></div>
+      </section>
+
+      <div id="top"></div>
+      <div id="gameContainer" class="game-container"></div>
+
+      <div id="video-popup">
+        <div id="video-popup-content">
+          <div id="player"></div>
+          <button id="close-button" type="button" aria-label="Close popup">×</button>
+        </div>
+      </div>
+    </div>
+    <!-- Available Games End -->
+
+    <!-- Ad Slot 3: Footer Banner -->
+    <section class="gz-ad-section" id="ad-section-footer_banner" aria-label="Advertisement">
+      <div id="ad-slot-footer_banner" class="gz-ad-slot"></div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="copyright-box">
+            <p class="copyright" id="footer-copyright-text">&copy; Copyright <strong>Game Zone</strong>. All Rights Reserved</p>
+            <div class="footer-links">
+              <a href="#owner" id="footerOwnerLoginBtn">Owner Login</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
