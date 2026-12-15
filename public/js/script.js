@@ -335,7 +335,9 @@ function applyNightMode(enabled) {
 }
 
 try {
-  applyNightMode(localStorage.getItem(NIGHT_MODE_STORAGE_KEY) === 'true');
+  // Default to day mode on fresh open/shared link unless user previously set night mode
+  const storedNight = localStorage.getItem(NIGHT_MODE_STORAGE_KEY);
+  applyNightMode(storedNight === 'true');
 } catch {
   applyNightMode(false);
 }
