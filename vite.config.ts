@@ -7,6 +7,7 @@ const configDir = path.dirname(fileURLToPath(import.meta.url));
 
 const STATIC_ENTRIES = [
   'account',
+  'ads.txt',
   'font',
   'icon',
   'img',
