@@ -5,7 +5,7 @@ export function isOwnerEmail(email) {
 }
 
 export function isVerifiedOwner(user) {
-  return Boolean(user && isOwnerEmail(user.email));
+  return Boolean(user && isOwnerEmail(user.email) && user.emailVerified === true);
 }
 
 export const DEFAULT_SITE_CONFIG = {

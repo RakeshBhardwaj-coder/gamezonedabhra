@@ -32,6 +32,7 @@ import firebaseConfig from "../../firebase-applet-config.json";
 import { initAuthLamp, openAuthLamp, refreshAuthLamp } from "./authLamp.js";
 import {
   createOwnerController,
+  OWNER_EMAIL,
   isVerifiedOwner,
   isOwnerEmail,
   slugifyGameId
@@ -1132,7 +1133,9 @@ initAuthLamp({
   browserSessionPersistence,
   signOut,
   capitalizeFirstLetter,
+  ownerEmail: OWNER_EMAIL,
   isOwnerEmail,
+  isVerifiedOwner,
   onOpenOwnerDashboard: () => {
     ownerCtrl.openOwnerDashboard('site');
   },

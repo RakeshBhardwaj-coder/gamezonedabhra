@@ -3,6 +3,7 @@ let lampLit = false;
 let animFrameId = null;
 let currentAuthMode = 'login';
 let deps = null;
+let pendingFeedback = null;
 
 function createOverlayMarkup() {
   let overlay = document.getElementById('lampAuthOverlay');
@@ -81,7 +82,14 @@ function renderCardContent() {
   if (!bodyEl || !deps) return;
 
   const user = deps.auth.currentUser;
-  const isOwner = Boolean(user && typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(user.email));
+  const ownerEmailAddress = deps.ownerEmail || 'rb610883@gmail.com';
+  const isOwnerMatch = Boolean(user && typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(user.email));
+  const isOwner = Boolean(
+    user &&
+    (typeof deps.isVerifiedOwner === 'function'
+      ? deps.isVerifiedOwner(user)
+      : isOwnerMatch && user.emailVerified === true)
+  );
 
   if (user) {
     const safeName = (user.displayName || user.email || 'Player').replace(/[&<>"']/g, (ch) => ({
@@ -95,11 +103,17 @@ function renderCardContent() {
         Welcome back.
         <span>${isOwner ? 'Owner Studio unlocked.' : 'You’re already signed in.'}</span>
       </h1>
+      <div id="lampAuthFeedback" class="auth-feedback"></div>
       <div class="signed-in-panel">
         <div class="signed-in-email">
           Signed in as <strong>${safeName}</strong><br>
           <span style="opacity:0.7;font-size:0.82rem;">${safeEmail}</span>
         </div>
+        ${isOwnerMatch && !isOwner ? `
+        <div style="font-size:0.82rem;color:#fca5a5;margin-bottom:8px;">
+          Verify <strong>${ownerEmailAddress}</strong> or sign in with Google to unlock Owner Studio.
+        </div>
+        <button type="button" class="btn-secondary" id="lampVerifyOwnerBtn">Resend Verification Email</button>` : ''}
         ${isOwner ? `
         <button type="button" class="btn-submit" id="lampGoOwnerBtn">
           <span>Open Owner Dashboard</span>
@@ -112,6 +126,15 @@ function renderCardContent() {
         <button type="button" class="btn-secondary" id="lampSignOutBtn">Sign Out</button>
       </div>
     `;
+
+    document.getElementById('lampVerifyOwnerBtn')?.addEventListener('click', async () => {
+      try {
+        await deps.sendEmailVerification(user);
+        showFeedback(`Verification email sent to ${ownerEmailAddress}.`, 'success');
+      } catch (err) {
+        showFeedback(err.message || 'Could not send verification email.');
+      }
+    });
 
     document.getElementById('lampGoOwnerBtn')?.addEventListener('click', () => {
       closeAuthLamp();
@@ -210,7 +233,7 @@ function renderCardContent() {
       ${tabsHtml}
       <h1>
         Owner Studio.
-        <span>Sign in to edit GameZone.</span>
+        <span>Single owner: ${ownerEmailAddress}</span>
       </h1>
       <div id="lampAuthFeedback" class="auth-feedback"></div>
       <form id="lampLoginForm">
@@ -221,7 +244,7 @@ function renderCardContent() {
               <rect x="2" y="4" width="20" height="16" rx="2"/>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
-            <input id="lampLoginEmail" type="email" placeholder="owner@gamezone.com" required />
+            <input id="lampLoginEmail" type="email" value="${ownerEmailAddress}" readonly required />
           </div>
         </div>
 
@@ -353,6 +376,10 @@ function renderCardContent() {
   }
 
   wireCardEvents();
+  if (pendingFeedback) {
+    showFeedback(pendingFeedback.message, pendingFeedback.type);
+    pendingFeedback = null;
+  }
 }
 
 function wireCardEvents() {
@@ -389,6 +416,7 @@ function wireCardEvents() {
     renderCardContent();
   });
 
+  const ownerEmailAddress = deps.ownerEmail || 'rb610883@gmail.com';
   const googleBtn = document.getElementById('lampGoogleBtn');
   if (googleBtn) {
     googleBtn.addEventListener('click', async () => {
@@ -396,8 +424,23 @@ function wireCardEvents() {
       googleBtn.disabled = true;
       try {
         const provider = new deps.GoogleAuthProvider();
+        if (currentAuthMode === 'owner') {
+          provider.setCustomParameters({ login_hint: ownerEmailAddress });
+        }
         const result = await deps.signInWithPopup(deps.auth, provider);
         const user = result.user;
+        const isOwnerAccount = Boolean(
+          typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(user?.email)
+        );
+
+        if (currentAuthMode === 'owner' && !isOwnerAccount) {
+          const msg = `Access denied: Only ${ownerEmailAddress} is the owner of GameZone.`;
+          pendingFeedback = { message: msg, type: 'error' };
+          await deps.signOut(deps.auth);
+          showFeedback(msg);
+          return;
+        }
+
         const userPath = `users/${user.uid}`;
         const userRef = deps.doc(deps.db, 'users', user.uid);
         const safeUsername = deps.capitalizeFirstLetter(
@@ -436,7 +479,7 @@ function wireCardEvents() {
           }
         }
         closeAuthLamp();
-        if (currentAuthMode === 'owner' && typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(user.email)) {
+        if (currentAuthMode === 'owner' && isOwnerAccount) {
           if (typeof deps.onOpenOwnerDashboard === 'function') {
             deps.onOpenOwnerDashboard();
           }
@@ -460,6 +503,11 @@ function wireCardEvents() {
       const keepSignedIn = document.getElementById('lampKeepSignedIn')?.checked ?? true;
       const submitBtn = document.getElementById('lampSubmitBtn');
 
+      if (currentAuthMode === 'owner' && !(typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(email))) {
+        showFeedback(`Access denied: Only ${ownerEmailAddress} is authorized as Owner.`);
+        return;
+      }
+
       if (submitBtn) submitBtn.disabled = true;
       try {
         if (deps.setPersistence && deps.browserLocalPersistence && deps.browserSessionPersistence) {
@@ -470,13 +518,21 @@ function wireCardEvents() {
         }
         const cred = await deps.signInWithEmailAndPassword(deps.auth, email, password);
         const signedInOwner = Boolean(
+          typeof deps.isVerifiedOwner === 'function'
+            ? deps.isVerifiedOwner(cred.user)
+            : (typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(cred.user?.email) && cred.user?.emailVerified === true)
+        );
+        const isOwnerMatch = Boolean(
           typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(cred.user?.email)
         );
-        if (currentAuthMode === 'owner' && !signedInOwner) {
-          showFeedback('Signed in as player. Owner editing requires the verified owner account.');
-          setTimeout(() => {
-            closeAuthLamp();
-          }, 1200);
+
+        if (currentAuthMode === 'owner' && !isOwnerMatch) {
+          const msg = `Access denied: Only ${ownerEmailAddress} is authorized as Owner.`;
+          pendingFeedback = { message: msg, type: 'error' };
+          await deps.signOut(deps.auth);
+          showFeedback(msg);
+        } else if (isOwnerMatch && !signedInOwner) {
+          showFeedback(`Please verify ${ownerEmailAddress} or sign in with Google to unlock Owner Studio.`);
         } else {
           showFeedback(
             signedInOwner ? 'Owner Studio unlocked! Opening dashboard...' : 'Signed in! Returning to GameZone...',
@@ -511,6 +567,11 @@ function wireCardEvents() {
       const email = document.getElementById('lampSignupEmail').value.trim();
       const password = document.getElementById('lampSignupPassword').value;
       const submitBtn = document.getElementById('lampSubmitBtn');
+
+      if (typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(email)) {
+        showFeedback(`The address ${ownerEmailAddress} is reserved for the site owner. Use the Owner tab with Google Sign-In.`);
+        return;
+      }
 
       if (submitBtn) submitBtn.disabled = true;
       try {

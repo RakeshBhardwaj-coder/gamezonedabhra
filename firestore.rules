@@ -24,14 +24,15 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isOwner(userId) {
+    function isSelf(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    // Verified Bootstrapped Owner Admin
+    // Single Verified Owner Admin (rb610883@gmail.com only)
     function isOwnerAdmin() {
       return isSignedIn()
-        && request.auth.token.email == 'rb610883@gmail.com'
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'rb610883@gmail.com'
         && request.auth.token.email_verified == true;
     }
 
@@ -129,27 +130,27 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      // PII Isolation: Only the owner of the account (or verified Owner Admin) may read
-      allow get: if isValidId(userId) && (isOwner(userId) || isOwnerAdmin());
+      // PII Isolation: Only the player themselves (or the single verified Owner Admin) may read
+      allow get: if isValidId(userId) && (isSelf(userId) || isOwnerAdmin());
       allow list: if isOwnerAdmin();
 
       allow create: if isSignedIn()
         && isValidId(userId)
-        && isOwner(userId)
+        && isSelf(userId)
         && isValidUserProfile(incoming(), userId)
         && incoming().createdAt == request.time
         && incoming().updatedAt == request.time;
 
       allow update: if isSignedIn()
         && isValidId(userId)
-        && (isOwner(userId) || isOwnerAdmin())
+        && (isSelf(userId) || isOwnerAdmin())
         && isValidUserProfile(incoming(), userId)
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'email', 'updatedAt']);
 
-      allow delete: if isValidId(userId) && (isOwner(userId) || isOwnerAdmin());
+      allow delete: if isValidId(userId) && (isSelf(userId) || isOwnerAdmin());
     }
 
     match /siteConfig/{configId} {
