@@ -1365,12 +1365,16 @@ nav {
   font-weight: 400;
   font-style: normal;
   font-size: 40px;
+  letter-spacing: 0.03em;
+  word-spacing: 0.14em;
   text-shadow: 0.1em 0.1em 0.2em rgba(0, 0, 0, 0.5);
-
 }
 
 #gamezone-text {
-  color: #38b6ff
+  color: #38b6ff;
+  margin-left: 0.18em;
+  word-spacing: 0.14em;
+  letter-spacing: 0.03em;
 }
 
 #about-text {
@@ -1967,6 +1971,7 @@ footer .social-icons a:hover {
 .footer-links {
   margin-top: 10px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
 }
@@ -2279,6 +2284,79 @@ body.night-mode .owner-field select {
   background: #1e293b;
   color: #f8fafc;
   border-color: #334155;
+}
+
+.platform-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.platform-checkbox-option {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.platform-checkbox-option:hover {
+  border-color: #2563eb;
+}
+
+.platform-checkbox-option:has(input:checked) {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+.platform-checkbox-option input[type="checkbox"] {
+  width: auto !important;
+  margin: 0;
+  cursor: pointer;
+  accent-color: #2563eb;
+}
+
+body.night-mode .platform-checkbox-option {
+  background: #1e293b;
+  border-color: #334155;
+  color: #f1f5f9;
+}
+
+body.night-mode .platform-checkbox-option:has(input:checked) {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+}
+
+.platform-selected-display {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.platform-selected-display span {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+body.night-mode .platform-selected-display {
+  color: #94a3b8;
+}
+
+body.night-mode .platform-selected-display span {
+  color: #e2e8f0;
 }
 
 .owner-actions-row {

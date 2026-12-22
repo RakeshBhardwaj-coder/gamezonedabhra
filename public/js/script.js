@@ -33,9 +33,10 @@ import { initAuthLamp, openAuthLamp, refreshAuthLamp } from "./authLamp.js";
 import {
   createOwnerController,
   OWNER_EMAIL,
+  USER_ROLES,
+  normalizeUserRole,
   isVerifiedOwner,
-  isOwnerEmail,
-  slugifyGameId
+  isOwnerEmail
 } from "./ownerDashboard.js";
 
 const app = initializeApp(firebaseConfig);
@@ -218,33 +219,6 @@ const suggestionsBox = document.getElementById('suggestions-box');
 const suggestionsList = document.getElementById('suggestions-list');
 const searchButton = document.getElementById('search-btn');
 
-const allSuggestions = [
-  "PlayBladeFight",
-  "Valorant",
-  "GTA5 Enhanced",
-  "Sekiro",
-  "Session Skate Sim",
-  "Marvel's Spider-Man 2",
-  "God of War Ragnarök",
-  "RDR 2",
-  "The Last of Us Part-1",
-  "Assassin's Creed Unity",
-  "Watch Dog 2",
-  "Need for Speed Payback",
-  "Forza horizon 5",
-  "Free Fire Max",
-  "Goat Simulator 3",
-  "Kamla horror",
-  "Resident Evil Village",
-  "Euro Truck Simulator2",
-  "Just Cause 4",
-  "World War Z: Aftermath",
-  "Speed Storm Disney",
-  "Fall Guys",
-  "Ghost of Tsushima",
-  "Call of Duty®: Warzone™"
-];
-
 if (searchInput && suggestionsBox && suggestionsList) {
   searchInput.addEventListener('input', () => {
     if (clearButton) {
@@ -252,7 +226,7 @@ if (searchInput && suggestionsBox && suggestionsList) {
     }
     const q = searchInput.value.trim().toLowerCase();
     if (q) {
-      const dynamicTitles = Array.from(new Set([...gameData.map((g) => g.title), ...allSuggestions]));
+      const dynamicTitles = Array.from(new Set(gameData.map((g) => g.title).filter(Boolean)));
       const filteredSuggestions = dynamicTitles.filter((s) => s.toLowerCase().includes(q));
       suggestionsList.innerHTML = '';
       if (filteredSuggestions.length > 0) {
@@ -397,351 +371,33 @@ function ShowUserProfile(data) {
   }
 }
 
-// Default Game Catalog
-const defaultGameData = [
-  {
-    id: "playbladefight",
-    title: "PlayBladeFight",
-    description: "BLADE Fight: Endless Survival — Top-down fantasy multiplayer arena with orbiting blades, boss battles, AI bots, and live multiplayer at playbladefight.web.app.",
-    pc: "Web Browser · playbladefight.web.app",
-    siteUrl: "https://playbladefight.web.app",
-    thumbnail: "img/playbladefight_cover.jpg",
-    keywords: ["playbladefight", "blade fight", "bladefight", "endless survival", "playbladefight.web.app"],
-    genre: "Action, Multiplayer, Endless Survival",
-    ageRating: "12",
-    isGameZone: true,
-    trending: true
-  },
-  {
-    id: "valorant",
-    title: "Valorant",
-    description: "VALORANT is a 5v5 tactical shooter. Character-based combat, a global stage. Use varied abilities, precise gunplay, and adaptive teamwork to outwit foes and fully dominate the competition.",
-    pc: "pc1 | pc2 | pc3",
-    thumbnail: "https://i.pinimg.com/736x/5a/59/cb/5a59cbcd013100462fd70a73b67ce9cf.jpg",
-    videoId: "e_E9W2vsRbQ",
-    genre: "Tactical Shooter",
-    ageRating: "13",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "gta5-enhanced",
-    title: "GTA5 Enhanced",
-    description: "Grand Theft Auto V (GTA V) is an open-world action-adventure game set in the fictional state of San Andreas, focusing on the sprawling city of Los Santos.",
-    pc: "pc1 | pc2 | pc3",
-    thumbnail: "https://m.media-amazon.com/images/M/MV5BOGI2Yjk1ZTEtZTA2Yy00ZjQ3LTk4MTgtYTgyMGQ1Zjk3YjgzXkEyXkFqcGc@.jpg",
-    videoId: "hvoD7ehZPcM",
-    genre: "Open world",
-    ageRating: "12",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "sekiro",
-    title: "Sekiro",
-    description: "Shadows Die Twice you are the 'one-armed wolf', a disgraced and disfigured warrior rescued from the brink of death. Bound to protect a young lord who is the descendant of an ancient bloodline, you become the target of many vicious enemies, including the dangerous Ashina clan.",
-    pc: "pc2",
-    thumbnail: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/capsule_616x353.jpg",
-    videoId: "rXMX4YJ7Lks",
-    genre: "Sword fighting, Fighting, Survival",
-    ageRating: "18",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "session-skate-sim",
-    title: "Session Skate Sim",
-    description: "Session: Skate Sim is a sports video game developed by independent developer Crea-ture Studios for Microsoft Windows, Nintendo Switch, PlayStation, and Xbox.",
-    pc: "pc2",
-    thumbnail: "https://imgs.search.brave.com/wCKOF4NN-VmiNdt-oNGRwLHt0tOgQOd8Jant5DE7Ht8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMtcHJkLmlnbmlt/Z3MuY29tLzIwMjIv/MDcvMTIvc2Vzc2lv/bi1za2F0ZS1zaW0t/YnV0dG9uLWZpbi0x/NjU3NjY5NTEwNzIx/LmpwZz9jcm9wPTE6/MSxzbWFydCZmb3Jt/YXQ9anBnJmF1dG89/d2VicCZxdWFsaXR5/PTgw",
-    videoId: "kTo59FyCHhs",
-    genre: "Adventure, Third Person, Simulation, Competitive",
-    ageRating: "12",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "marvels-spider-man-2",
-    title: "Marvel's Spider-Man 2",
-    description: "Spider-Sense tingling… Mask-up for more thrilling web-slinging heroics as Marvel's Spider-Man 2 swings onto PC. Developed by Insomniac Games in collaboration with Marvel, and optimized for PC by Nixxes Software.",
-    pc: "pc2",
-    thumbnail: "https://imgs.search.brave.com/7dQ-MuvyfzS2Sgyxx8VKPqqoNjfHGEFrgMkpq_bWdZY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzNjLzFi/LzdjLzNjMWI3Yzll/NTk2ZjhhMjc4YTQz/NjRjNDE3YTRkMWU1/LmpwZw",
-    videoId: "nq1M_Wc4FIc",
-    genre: "Adventure, Third Person, Fighting, Competitive",
-    ageRating: "18",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "god-of-war-ragnarok",
-    title: "God of War Ragnarök",
-    description: "Death is never the end. Kratos will have access to his weapons, skills, shields and abilities, but each new attempt will reset his Stats, Runic Attacks and Perks.",
-    pc: "pc1 | pc2 | pc3",
-    thumbnail: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/capsule_616x353.jpg",
-    videoId: "dIQGI36BxDE",
-    genre: "Action, Adventure",
-    ageRating: "18",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "rdr-2",
-    title: "RDR 2",
-    description: "Winner of over 175 Game of the Year Awards and recipient of over 250 perfect scores, Red Dead Redemption 2 is the epic tale of outlaw Arthur Morgan and the infamous Van der Linde gang, on the run across America at the dawn of the modern age.",
-    pc: "pc1 | pc2",
-    thumbnail: "https://i.pinimg.com/originals/c5/2a/78/c52a787b7790ca66c4ae9710d3d30e31.jpg",
-    videoId: "gmA6MrX81z4",
-    genre: "Adventure, Action",
-    ageRating: "16",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "the-last-of-us-part-1",
-    title: "The Last of Us Part-1",
-    description: "Experience the emotional storytelling and unforgettable characters in The Last of Us, winner of over 200 Game of the Year awards. Joel is hired to smuggle 14-year-old Ellie out of a military quarantine zone.",
-    pc: "pc3",
-    thumbnail: "https://imgs.search.brave.com/GhCPSKxVw154IYWRGDkbWkksZLr2sWzyeulKcWa2s9o/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMtcHJkLmlnbmlt/Z3MuY29tLzIwMjIv/MDYvMDkvdGhlLWxh/c3Qtb2YtdXMtcGFy/dC0xLWJ1dHRvbi0x/NjU0NzkxODU1ODcw/LmpwZz9jcm9wPTE6/MSxzbWFydCZmb3Jt/YXQ9anBnJmF1dG89/d2VicCZxdWFsaXR5/PTgw",
-    videoId: "R2Ebc_OFeug",
-    genre: "Adventure, Action",
-    ageRating: "17",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "assassins-creed-unity",
-    title: "Assassin's Creed Unity",
-    description: "Paris, 1789 – The French Revolution turns a once-magnificent city into a place of terror and chaos. Its cobblestone streets run red with the blood of commoners who dared to rise up against the oppressive aristocracy.",
-    pc: "pc2",
-    thumbnail: "https://imgs.search.brave.com/nGzhUQybl5xAauMO_ZsyA0BHzR3NIxj3PVW07IpyBQI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9nYW1l/bHVzdGVyLmNvbS93/cC1jb250ZW50L3Vw/bG9hZHMvMjAyNC8w/My9JTUdfMjcxMC5q/cGVn",
-    videoId: "xzCEdSKMkdU",
-    genre: "Strategy, Fighting",
-    ageRating: "18",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "watch-dog-2",
-    title: "Watch Dog 2",
-    description: "Watch Dogs 2 is an action-adventure game with stealth elements played from a third-person perspective as Marcus Holloway, a young hacker. Explore a massive and dynamic open-world offering an incredible variety of gameplay possibilities.",
-    pc: "pc3",
-    thumbnail: "https://imgs.search.brave.com/iAqq3ybkgBLvw0IfEKQHcxuSGlDyC1YmO3pZIKpoq0w/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL00v/TVY1Qk16UmpZalEx/WkRJdE5qazRZeTAw/WVRaaUxXRXhOemN0/Tm1ReE9ERTROakky/WmpWaVhrRXlYa0Zx/Y0djQC5qcGc",
-    videoId: "hh9x4NqW0Dw",
-    genre: "Open world, Strategy, Hacking",
-    ageRating: "16",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "need-for-speed-payback",
-    title: "Need for Speed Payback",
-    description: "Need for Speed Payback is a racing video game set in the fictional open world of Fortune Valley.",
-    pc: "pc1",
-    thumbnail: "https://imgs.search.brave.com/MJaW3ZOhLbKK8vj0qhT4uHHTnxwG4dCzzmFnM8qO6Z0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDIyNjc3/NDguanBn",
-    videoId: "kc-OcOduEx0",
-    genre: "Racing, Wheel",
-    ageRating: "8",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "forza-horizon-5",
-    title: "Forza horizon 5",
-    description: "Explore the vibrant open-world landscapes of Mexico with limitless driving action in hundreds of the world's greatest cars.",
-    pc: "pc1",
-    thumbnail: "https://imgs.search.brave.com/TRYctPO9UU_RUy687jiLQWyKBbv4r8TsW1UK3YHadeY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMtcHJkLmlnbmlt/Z3MuY29tLzIwMjEv/MDgvMjQvZm9yemEt/aG9yaXpvbi01LWJ1/dHRvbi1maW4tMTYy/OTgzMDA2ODM3OS5q/cGc_Y3JvcD0xOjEs/c21hcnQmZm9ybWF0/PWpwZyZhdXRvPXdl/YnAmcXVhbGl0eT04/MA",
-    videoId: "Rv7xLt5yNsM",
-    genre: "Racing, Wheel",
-    ageRating: "8",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "free-fire-max",
-    title: "Free Fire Max",
-    description: "Battle Royale action with fast-paced survival matches and custom squad combat.",
-    pc: "pc2",
-    thumbnail: "https://imgs.search.brave.com/LFyxzLqwCjIhulFFIajJaQJyyEaEVsHw5kGjbkvwV_k/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXZlLmNv/bS93cC93cDEyMTI1/MzE5LmpwZw",
-    videoId: "g4WHiMVq1-8",
-    genre: "Shooter, Competitive, Multiplayer",
-    ageRating: "12",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "goat-simulator-3",
-    title: "Goat Simulator 3",
-    description: "Goat Simulator 3 is a third-person sandbox adventure game where you become the literal GOAT across the island of San Angora.",
-    pc: "pc2",
-    thumbnail: "https://imgs.search.brave.com/YEF9YS-qvu-VQTfyngTftC2_zcSRGWa-WmF-ZIu6LOA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMubmludGVuZG8u/Y29tL2ltYWdlL3Vw/bG9hZC9mX2F1dG8v/cV9hdXRvL2Rwcl8x/LjUvc3RvcmUvc29m/dHdhcmUvc3dpdGNo/LzcwMDEwMDAwMDY2/MzYyL2UzOWU2MGYy/YzBhYTdlZmJjYWEw/MDMyMWNiNTY4M2U0/Y2M4NGEzOTIxNzJk/MGJlYWU4ZTc1ODQ2/ODgzMTlhNDc",
-    videoId: "2wkTsOoxqQc",
-    genre: "Funny, Open-world, Simulation",
-    ageRating: "12",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "kamla-horror",
-    title: "Kamla horror",
-    description: "Step into the eerie world of Kamla's Exorcism, a chilling survival horror game set in 1980s India. Solve ancient puzzles and perform the exorcism ritual in time.",
-    pc: "pc2",
-    thumbnail: "https://imgs.search.brave.com/T2huJ-_iKXr2ftn-s3rskyRekqXuExuufKOxAkCLy8g/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/eW91dHViZS5jb20v/dmkvVlNqZ1BBUkxD/dDAvMC5qcGc",
-    videoId: "vhYQDGWdxyA",
-    genre: "Survival Horror, Horror",
-    ageRating: "12",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "resident-evil-village",
-    title: "Resident Evil Village",
-    description: "Resident Evil Village is a survival horror game and the eighth main installment in the Resident Evil series.",
-    pc: "pc1 | pc2 | pc3",
-    thumbnail: "https://imgs.search.brave.com/kjsJe03X_SXWBYuwNITaVIkPMbuZ6CG83fV8hVqwsJE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93YWxs/cGFwZXJjYXQuY29t/L3cvZnVsbC84LzUv/Ny8xNDM0MTgtMTky/MHgxMDgwLWRlc2t0/b3AtZnVsbC1oZC1y/ZXNpZGVudC1ldmls/LXZpbGxhZ2UtYmFj/a2dyb3VuZC1waG90/by5qcGc",
-    videoId: "arEdruKxrQ8",
-    genre: "Survival Horror, Horror, Story",
-    ageRating: "18",
-    isGameZone: false,
-    trending: true
-  },
-  {
-    id: "euro-truck-simulator2",
-    title: "Euro Truck Simulator2",
-    description: "Euro Truck Simulator 2 is a truck simulator game developed and published by SCS Software.",
-    pc: "pc0",
-    thumbnail: "https://imgs.search.brave.com/GVG2NHtUzE0Sx3POm6Zdlthh_AJkteunEfy9Hb-PByw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvZW4vdGh1bWIv/MC8wZS9FdXJvX1Ry/dWNrX1NpbXVsYXRv/cl8yX2NvdmVyLmpw/Zy81MTJweC1FdXJv/X1RydWNrX1NpbXVs/YXRvcl8yX2NvdmVy/LmpwZw",
-    videoId: "5uvwfskYwl0",
-    genre: "Racing Wheel, Simulation",
-    ageRating: "18",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "just-cause-4",
-    title: "Just Cause 4",
-    description: "Just Cause 4 is an action-adventure game developed by Avalanche Studios and published by Square Enix.",
-    pc: "pc0",
-    thumbnail: "https://imgs.search.brave.com/374iDve6vAYmYEfKLmaprcU4E-IXpM0LE-nP5xXO7xs/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMxLmlnbmltZ3Mu/Y29tLzIwMTgvMDYv/MTEvanVzdC1jYXVz/ZS00LS0tYnV0dG9u/LTAtMTUyODY5MzE4/ODQzOS5qcGc_Y3Jv/cD0xOjEsc21hcnQm/Zm9ybWF0PWpwZyZh/dXRvPXdlYnAmcXVh/bGl0eT04MA",
-    videoId: "Lfek7Kcq16g",
-    genre: "Fight, Open world, Survival",
-    ageRating: "16",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "world-war-z-aftermath",
-    title: "World War Z: Aftermath",
-    description: "Zombie survival. Battle massive hordes in new, global locations. Intense story episodes, upgraded gameplay, and visceral action.",
-    pc: "pc1 | pc2 | pc3",
-    thumbnail: "https://i.pinimg.com/736x/39/7d/c4/397dc4777e4190bd6b2459e414565614.jpg",
-    videoId: "EYQk3eDa-V8",
-    genre: "Survival",
-    ageRating: "18",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "speed-storm-disney",
-    title: "Speed Storm Disney",
-    description: "An incredible lineup of Disney and Pixar Racers suited up and revved up for racing combat.",
-    pc: "pc2 | pc3",
-    thumbnail: "https://imgs.search.brave.com/M6PFPNeiTdaiv2tf8l9vTo1xecm9vAzGtG4Vfy2De4Q/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWFn/ZS5hcGkucGxheXN0/YXRpb24uY29tL3Z1/bGNhbi9hcC9ybmQv/MjAyMzA5LzIyMTQv/NWY1NzZhZTI3M2M0/MzU2ODVjNGNkNzdk/MTk1YWQzMGQxOTY5/MDE5YjE2YzhlMzUy/LmpwZw",
-    videoId: "bXOd3Pue-NA",
-    genre: "Multiplayer, Competitive",
-    ageRating: "12",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "fall-guys",
-    title: "Fall Guys",
-    description: "Fall Guys: Stumble through wacky obstacle courses, compete with friends, or create your own wild levels. Multiplayer mayhem!",
-    pc: "pc0",
-    thumbnail: "https://i.pinimg.com/736x/63/6b/6f/636b6fb101da5efa2e69fa197114c47c.jpg",
-    videoId: "Wj3dUvGLjNQ",
-    genre: "Multiplayer, Competitive",
-    ageRating: "12",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "ghost-of-tsushima",
-    title: "Ghost of Tsushima",
-    description: "Ghost of Tsushima is an action-adventure game developed by Sucker Punch Productions. Play as Jin Sakai, a samurai on a quest to protect Tsushima.",
-    pc: "pc0",
-    keywords: ["tsushima", "tshushima", "tushima", "ghost of"],
-    thumbnail: "https://imgs.search.brave.com/qi2rZlquCyIumgEiijYTy2eNODzsFl6eHaizeGrQpeQ/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YXByb3h5LnR2dHJv/cGVzLm9yZy93aWR0/aC8xMjAwL2h0dHBz/Oi8vc3RhdGljLnR2/dHJvcGVzLm9yZy9w/bXdpa2kvcHViL2lt/YWdlcy9naG9zdG9m/dHN1c2hpbWEucG5n",
-    videoId: "RcWk08PBe7k",
-    genre: "Fighting, Sword, Competitive",
-    ageRating: "16",
-    isGameZone: false,
-    trending: false
-  },
-  {
-    id: "call-of-duty-warzone",
-    title: "Call of Duty®: Warzone™",
-    description: "Welcome to Call of Duty: Warzone, the massive combat arena. Experience thrilling modes and new gameplay with different maps and tournaments.",
-    pc: "pc0",
-    thumbnail: "https://i.pinimg.com/736x/ec/63/30/ec63301f24e5456516c9cd2754b53166.jpg",
-    videoId: "0E44DClsX5Q",
-    genre: "FPS, Multiplayer, Competitive, Battle Royale",
-    ageRating: "18",
-    isGameZone: false,
-    trending: false
-  }
-];
+// Firebase-backed Game Catalog (no hardcoded or localStorage games)
+let isCatalogLoaded = false;
 
-const CUSTOM_GAMES_STORAGE_KEY = 'gamezone_custom_games';
-
-function loadCustomGames() {
-  try {
-    const raw = localStorage.getItem(CUSTOM_GAMES_STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed)
-      ? parsed.map((g) => ({ ...g, id: g.id || slugifyGameId(g.title) }))
-      : [];
-  } catch {
-    return [];
-  }
-}
-
-function saveCustomGames(games) {
-  try {
-    localStorage.setItem(CUSTOM_GAMES_STORAGE_KEY, JSON.stringify(games));
-  } catch {
-    // Ignore storage errors
-  }
+try {
+  localStorage.removeItem('gamezone_custom_games');
+} catch {
+  // Ignore storage errors
 }
 
 function getAllCatalogForOwner() {
-  const mergedMap = new Map();
-
-  defaultGameData.forEach((item) => {
-    const id = item.id || slugifyGameId(item.title);
-    mergedMap.set(id, { ...item, id });
-  });
-
-  loadCustomGames().forEach((item) => {
-    const id = item.id || slugifyGameId(item.title);
-    mergedMap.set(id, { ...item, id, isCustom: true });
-  });
-
+  const merged = [];
   latestFirestoreGamesById.forEach((fsItem, id) => {
-    const prev = mergedMap.get(id) || {};
-    mergedMap.set(id, {
-      ...prev,
+    merged.push({
       ...fsItem,
       id,
       fromFirestore: true,
     });
   });
-
-  return Array.from(mergedMap.values());
+  return merged;
 }
 
-function rebuildCatalogFromSources(firestoreGamesById) {
+function rebuildCatalogFromSources(firestoreGamesById, options = {}) {
   if (firestoreGamesById instanceof Map) {
     latestFirestoreGamesById = firestoreGamesById;
+  }
+  if (options.loaded === true) {
+    isCatalogLoaded = true;
   }
   const merged = getAllCatalogForOwner();
   gameData = merged.filter((g) => !g.hidden);
@@ -774,47 +430,26 @@ const ownerCtrl = createOwnerController({
   getAllCatalogForOwner,
 });
 
-// Wire Owner Studio Quick Bar & Inline Buttons
-document.getElementById('ownerOpenDashboardBtn')?.addEventListener('click', () => {
-  ownerCtrl.openOwnerDashboard('site');
-});
-document.getElementById('ownerDashboardOption')?.addEventListener('click', (event) => {
-  event.preventDefault();
-  document.getElementById('userProfileContainer')?.classList.remove('open');
-  ownerCtrl.openOwnerDashboard('site');
-});
-document.getElementById('ownerEditHeroBtn')?.addEventListener('click', () => {
-  ownerCtrl.openOwnerDashboard('site');
-});
+// Wire Inline Controls (visible automatically only when signed in as verified owner)
 document.getElementById('inlineEditHeroBtn')?.addEventListener('click', () => {
-  ownerCtrl.openOwnerDashboard('site');
+  ownerCtrl.openInlineEditor('site');
 });
 document.getElementById('inlineEditCatalogBtn')?.addEventListener('click', () => {
-  ownerCtrl.openOwnerDashboard('site');
+  ownerCtrl.openInlineEditor('site');
 });
-document.getElementById('ownerEditAdsBtn')?.addEventListener('click', () => {
-  ownerCtrl.openOwnerDashboard('ads');
-});
-document.getElementById('ownerSignOutBtn')?.addEventListener('click', () => {
-  signOut(auth).catch((error) => console.error('Logout error:', error));
-});
-document.getElementById('footerOwnerLoginBtn')?.addEventListener('click', (event) => {
-  event.preventDefault();
-  openAuthLamp('owner');
+document.getElementById('inlineAddGameBtn')?.addEventListener('click', () => {
+  ownerCtrl.openInlineEditor('games', '__new__');
 });
 
 // User Profile & Auth State Sync
 const userNameEl = document.querySelector('.user-name');
-const userEmailEl = document.querySelector('.user-email');
 const userProfileContainer = document.getElementById('userProfileContainer');
 const userProfileTrigger = document.getElementById('userProfileTrigger');
 const userAvatarImg = document.getElementById('userAvatarImg');
 const loginNavBtn = document.getElementById('loginNavBtn');
-const ownerBar = document.getElementById('ownerBar');
-const ownerBarEmail = document.getElementById('ownerBarEmail');
-const ownerDashboardOption = document.getElementById('ownerDashboardOption');
 const inlineEditHeroBtn = document.getElementById('inlineEditHeroBtn');
 const inlineEditCatalogBtn = document.getElementById('inlineEditCatalogBtn');
+const inlineAddGameBtn = document.getElementById('inlineAddGameBtn');
 
 if (userProfileTrigger && userProfileContainer) {
   userProfileTrigger.addEventListener('click', (event) => {
@@ -831,37 +466,70 @@ if (userAvatarImg) {
 }
 
 onAuthStateChanged(auth, async (user) => {
-  const ownerActive = isVerifiedOwner(user);
-
-  if (ownerBar) ownerBar.style.display = ownerActive ? 'block' : 'none';
-  if (ownerBarEmail && user) ownerBarEmail.textContent = user.email || '';
-  if (ownerDashboardOption) ownerDashboardOption.style.display = ownerActive ? 'block' : 'none';
-  if (inlineEditHeroBtn) inlineEditHeroBtn.style.display = ownerActive ? 'inline-block' : 'none';
-  if (inlineEditCatalogBtn) inlineEditCatalogBtn.style.display = ownerActive ? 'inline-block' : 'none';
+  let resolvedRole = USER_ROLES.USER;
 
   if (user) {
+    const isBootstrapped = isOwnerEmail(user.email) && user.emailVerified === true;
+    if (isBootstrapped) {
+      resolvedRole = USER_ROLES.OWNER;
+    }
+
     if (userProfileContainer) userProfileContainer.style.display = 'inline-flex';
     const hasPhoto = Boolean(user.photoURL);
     if (userAvatarImg) {
       userAvatarImg.src = hasPhoto ? user.photoURL : 'icon/user.png';
       userAvatarImg.classList.toggle('is-default-icon', !hasPhoto);
     }
-    // If user has a Google photo/logo, show that logo and hide Login nav button;
-    // otherwise keep Login option visible in the navbar.
     if (loginNavBtn) {
       loginNavBtn.style.display = hasPhoto ? 'none' : 'inline-block';
     }
 
-    if (userEmailEl) userEmailEl.textContent = user.email || '';
     if (userNameEl && user.displayName) userNameEl.textContent = user.displayName;
 
     const userPath = `users/${user.uid}`;
+    const userRef = doc(db, "users", user.uid);
     try {
-      const docSnap = await getDoc(doc(db, "users", user.uid));
-      if (docSnap.exists() && docSnap.data().username && userNameEl) {
-        userNameEl.textContent = docSnap.data().username;
-      } else if (!user.displayName && userNameEl) {
-        userNameEl.textContent = "User";
+      const docSnap = await getDoc(userRef);
+      if (docSnap.exists()) {
+        const data = docSnap.data() || {};
+        if (data.username && userNameEl) {
+          userNameEl.textContent = data.username;
+        } else if (!user.displayName && userNameEl) {
+          userNameEl.textContent = "User";
+        }
+        resolvedRole = isBootstrapped ? USER_ROLES.OWNER : normalizeUserRole(data.role);
+
+        // Ensure role field exists in Firebase and rb610883@gmail.com is stored as 'owner'
+        if (!data.role || (isBootstrapped && data.role !== USER_ROLES.OWNER)) {
+          try {
+            await updateDoc(userRef, {
+              username: (data.username || user.displayName || 'Player').slice(0, 80),
+              email: (data.email || user.email || '').slice(0, 254),
+              role: resolvedRole,
+              updatedAt: serverTimestamp(),
+            });
+          } catch (syncErr) {
+            console.warn('Could not sync user role field:', syncErr?.message || syncErr);
+          }
+        }
+      } else {
+        if (!user.displayName && userNameEl) {
+          userNameEl.textContent = "User";
+        }
+        if (isBootstrapped) {
+          try {
+            await setDoc(userRef, {
+              uid: user.uid,
+              username: capitalizeFirstLetter(user.displayName || 'Owner').slice(0, 80),
+              email: (user.email || '').trim().slice(0, 254),
+              role: USER_ROLES.OWNER,
+              createdAt: serverTimestamp(),
+              updatedAt: serverTimestamp(),
+            });
+          } catch (createErr) {
+            console.warn('Could not initialize owner profile role:', createErr?.message || createErr);
+          }
+        }
       }
     } catch (error) {
       if (!user.displayName && userNameEl) userNameEl.textContent = "User";
@@ -882,7 +550,6 @@ onAuthStateChanged(auth, async (user) => {
     }
     if (loginNavBtn) loginNavBtn.style.display = 'inline-block';
     if (userNameEl) userNameEl.textContent = "User";
-    if (userEmailEl) userEmailEl.textContent = "example@gmail.com";
 
     const ownerDashPlace = document.getElementById('place-for-owner-dashboard');
     if (ownerDashPlace && ownerDashPlace.style.display !== 'none') {
@@ -891,6 +558,13 @@ onAuthStateChanged(auth, async (user) => {
       if (allGamesPlace) allGamesPlace.style.display = 'block';
     }
   }
+
+  ownerCtrl.setCurrentUserRole(resolvedRole);
+  const ownerActive = isVerifiedOwner(user, resolvedRole);
+
+  if (inlineEditHeroBtn) inlineEditHeroBtn.style.display = ownerActive ? 'inline-block' : 'none';
+  if (inlineEditCatalogBtn) inlineEditCatalogBtn.style.display = ownerActive ? 'inline-block' : 'none';
+  if (inlineAddGameBtn) inlineAddGameBtn.style.display = ownerActive ? 'inline-block' : 'none';
 
   refreshAuthLamp();
   ownerCtrl.renderAdSlots();
@@ -1036,7 +710,8 @@ async function displayUserData(userId) {
       const safePlanDays = userData.planForDays ?? 0;
 
       document.getElementById("userName").textContent = userData.username || auth.currentUser?.displayName || "Username";
-      document.getElementById("email").innerHTML = `<strong>Email:</strong> ${escapeHtml(userData.email || auth.currentUser?.email || "")}`;
+      const emailEl = document.getElementById("email");
+      if (emailEl) emailEl.style.display = 'none';
       document.getElementById("gender").innerHTML = `<strong>Gender:</strong> ${escapeHtml(safeGender)}`;
       document.getElementById("dob").innerHTML = `<strong>DOB:</strong> ${escapeHtml(safeDob)}`;
       document.getElementById("age").innerHTML = `<strong>Age:</strong> ${escapeHtml(safeAge)}`;
@@ -1054,7 +729,8 @@ async function displayUserData(userId) {
       setUserStatus(Boolean(userData.isActive));
     } else if (auth.currentUser) {
       document.getElementById("userName").textContent = auth.currentUser.displayName || "Player";
-      document.getElementById("email").innerHTML = `<strong>Email:</strong> ${escapeHtml(auth.currentUser.email || "")}`;
+      const emailEl = document.getElementById("email");
+      if (emailEl) emailEl.style.display = 'none';
       setUserStatus(true);
     }
   } catch (error) {
@@ -1164,8 +840,6 @@ if (window.location.hash === '#login') {
   openAuthLamp('login');
 } else if (window.location.hash === '#signup') {
   openAuthLamp('signup');
-} else if (window.location.hash === '#owner') {
-  openAuthLamp('owner');
 } else if (window.location.hash === '#forgot') {
   openAuthLamp('forgot');
 }
@@ -1210,12 +884,26 @@ function updateSectionHeadingUI() {
 
 function createNoGamesMessage() {
   if (!gameContainer) return;
+  if (!isCatalogLoaded) {
+    gameContainer.innerHTML = `
+      <div style="text-align: center; padding: 36px 20px;">
+        <p style="font-size: 16px; opacity: 0.85;">Loading games from Firebase...</p>
+      </div>
+    `;
+    return;
+  }
+  const ownerActive = isVerifiedOwner(auth.currentUser);
   gameContainer.innerHTML = `
-    <div style="text-align: center; padding: 20px;">
-      <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExd2N0OHM1dGw5NHRwb3Bvemx5djhhMHJ3ajhncG42bDkxM3V6aTBiMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ch67rqHED7Ue8mKupV/giphy.gif" alt="No Games Available" style="max-width: 200px; margin-bottom: 10px;">
-      <p>No games available, Sorry!!!.</p>
+    <div style="text-align: center; padding: 36px 20px;">
+      <p style="font-size: 17px; margin-bottom: ${ownerActive ? '14px' : '0'};">
+        ${ownerActive ? 'No games in Firebase yet. Click "+ Add Game" to add your first game.' : 'No games available yet.'}
+      </p>
+      ${ownerActive ? '<button type="button" class="inline-owner-edit-btn" id="emptyStateAddGameBtn">+ Add Game</button>' : ''}
     </div>
   `;
+  gameContainer.querySelector('#emptyStateAddGameBtn')?.addEventListener('click', () => {
+    ownerCtrl.openInlineEditor('games', '__new__');
+  });
 }
 
 function createGameCards(games) {
@@ -1272,7 +960,6 @@ function createGameCards(games) {
         <p>${safePc}</p>
         <div class="game-card-actions">
           ${safeSiteAttr ? `<a href="${safeSiteAttr}" target="_blank" rel="noopener noreferrer" class="play-site-btn">Play Game ↗</a>` : ''}
-          ${game.isCustom ? `<button type="button" class="remove-custom-game-btn">Remove</button>` : ''}
           ${ownerActive ? `<button type="button" class="owner-edit-card-btn">Edit</button>` : ''}
         </div>
       </div>
@@ -1321,13 +1008,6 @@ function createGameCards(games) {
         }
       });
     }
-
-    gameCard.querySelector('.remove-custom-game-btn')?.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const remainingCustom = loadCustomGames().filter((item) => item.id !== game.id);
-      saveCustomGames(remainingCustom);
-      rebuildCatalogFromSources(latestFirestoreGamesById);
-    });
 
     gameCard.querySelector('.owner-edit-card-btn')?.addEventListener('click', (event) => {
       event.stopPropagation();

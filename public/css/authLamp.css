@@ -1,24 +1,40 @@
+/* ==========================================================================
+   GAMEZONE BATTLESTATION RIG - AUTH OVERLAY STYLES
+   Features: Blurred Red & Green Ambient Lighting, Interactive Gaming PC Rig,
+   RGB Liquid Cooling, Spinning Triple Intake Fans, and Battlestation Console.
+   ========================================================================== */
+
 #lampAuthOverlay {
-  --bg-dark: #0e0b0d;
-  --bg-lit: #241811;
-  --amber-glow: #f5b368;
-  --amber-deep: #b86e28;
-  --glass-bg: rgba(34, 26, 23, 0.56);
-  --glass-border: rgba(255, 224, 185, 0.18);
-  --text-main: #fdf6ee;
-  --text-muted: rgba(253, 246, 238, 0.62);
+  --red-neon: #ff2a5f;
+  --red-glow: rgba(255, 42, 95, 0.5);
+  --red-dim: rgba(255, 42, 95, 0.18);
+  --green-neon: #00ff88;
+  --green-glow: rgba(0, 255, 136, 0.5);
+  --green-dim: rgba(0, 255, 136, 0.18);
+
+  --bg-dark: #07090d;
+  --bg-lit: #0a0d14;
+  --chassis-dark: #121620;
+  --chassis-metal: #19202c;
+  --chassis-border: rgba(255, 255, 255, 0.14);
+
+  --card-glass: rgba(13, 17, 24, 0.88);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --text-main: #f3f6fa;
+  --text-muted: rgba(243, 246, 250, 0.65);
 
   position: fixed;
   inset: 0;
   z-index: 2500;
   background-color: var(--bg-dark);
   color: var(--text-main);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   display: none;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   user-select: none;
 }
 
@@ -34,52 +50,119 @@
   box-sizing: border-box;
 }
 
+/* --------------------------------------------------------------------------
+   Top Navigation Back Button
+   -------------------------------------------------------------------------- */
 .lamp-back-btn {
   position: fixed;
-  top: 20px;
+  top: 22px;
   left: 24px;
-  z-index: 20;
+  z-index: 30;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px;
+  padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 224, 185, 0.18);
-  background: rgba(20, 15, 16, 0.68);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(14, 18, 26, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--text-main);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
 }
 
 .lamp-back-btn:hover {
-  background: rgba(45, 34, 28, 0.85);
-  border-color: rgba(245, 179, 104, 0.45);
+  background: rgba(25, 32, 45, 0.9);
+  border-color: var(--green-neon);
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.3);
   transform: translateY(-1px);
 }
 
-/* Ambient room glow */
+/* --------------------------------------------------------------------------
+   Ambient Room Lighting: Heavy Blurred Red & Green Ambient RGB
+   -------------------------------------------------------------------------- */
 #lampAuthOverlay .ambient-room {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    circle at 28% 35%,
-    rgba(245, 179, 104, 0.28) 0%,
-    rgba(184, 110, 40, 0.12) 38%,
-    rgba(14, 11, 13, 0.95) 75%
-  );
-  opacity: 0;
-  transition: opacity 0.8s ease;
   z-index: 0;
+  overflow: hidden;
+  opacity: 0.2;
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #lampAuthOverlay.lit .ambient-room {
   opacity: 1;
 }
 
+/* Blurred Red Ambient Spotlight (Left / Top-Left) */
+.glow-orb.red-blur {
+  position: absolute;
+  top: 10%;
+  left: 8%;
+  width: 580px;
+  height: 580px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 42, 95, 0.5) 0%, rgba(255, 42, 95, 0.2) 42%, rgba(255, 42, 95, 0) 70%);
+  filter: blur(85px);
+  transform: translate3d(0, 0, 0);
+  animation: pulseGlowRed 5s infinite alternate ease-in-out;
+}
+
+/* Blurred Green Ambient Spotlight (Right / Center-Right) */
+.glow-orb.green-blur {
+  position: absolute;
+  top: 18%;
+  right: 10%;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.45) 0%, rgba(0, 255, 136, 0.18) 42%, rgba(0, 255, 136, 0) 70%);
+  filter: blur(85px);
+  transform: translate3d(0, 0, 0);
+  animation: pulseGlowGreen 5.5s infinite alternate ease-in-out;
+}
+
+/* Blurred Under-Desk Gamer Glow */
+.glow-orb.under-desk-blur {
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  right: 15%;
+  height: 280px;
+  background: radial-gradient(ellipse at center bottom, rgba(0, 255, 136, 0.3) 0%, rgba(255, 42, 95, 0.25) 45%, transparent 75%);
+  filter: blur(75px);
+}
+
+/* Subtle Perspective Grid in Room */
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 75%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 75%);
+}
+
+@keyframes pulseGlowRed {
+  0% { transform: scale(0.92) translate(0, 0); opacity: 0.8; }
+  100% { transform: scale(1.08) translate(-15px, 15px); opacity: 1; }
+}
+
+@keyframes pulseGlowGreen {
+  0% { transform: scale(0.95) translate(0, 0); opacity: 0.8; }
+  100% { transform: scale(1.1) translate(15px, -15px); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   Particles Canvas
+   -------------------------------------------------------------------------- */
 #lampParticles {
   position: fixed;
   inset: 0;
@@ -87,282 +170,672 @@
   z-index: 1;
 }
 
+/* --------------------------------------------------------------------------
+   Stage Layout (Dual-Column: Left Gaming PC, Right Console Card)
+   -------------------------------------------------------------------------- */
 #lampAuthOverlay .stage {
   width: 100%;
-  max-width: 1120px;
-  padding: 2rem;
+  max-width: 1180px;
+  padding: 3rem 2rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 460px 1fr;
   align-items: center;
-  gap: 2rem;
+  justify-content: center;
+  gap: 2.5rem;
   position: relative;
   z-index: 2;
+  margin: auto;
 }
 
-/* Lamp Section */
-#lampAuthOverlay .lamp-container {
+/* --------------------------------------------------------------------------
+   Left Section: Gaming PC Battlestation Rig
+   -------------------------------------------------------------------------- */
+.pc-rig-container {
   position: relative;
-  height: 540px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  transform-origin: bottom center;
-  transition: transform 0.2s ease-out;
+  justify-content: center;
 }
 
-#lampAuthOverlay .light-cone {
+/* Desk Mat with Glowing Border */
+.desk-mat {
   position: absolute;
-  top: 155px;
-  width: 580px;
-  height: 390px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 211, 150, 0.36) 0%,
-    rgba(245, 166, 85, 0.12) 55%,
-    rgba(245, 166, 85, 0) 100%
-  );
-  clip-path: polygon(35% 0%, 65% 0%, 100% 100%, 0% 100%);
-  opacity: 0;
-  filter: blur(8px);
-  pointer-events: none;
-  transition: opacity 0.65s ease;
+  bottom: 35px;
+  width: 440px;
+  height: 28px;
+  background: #0f131a;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
   z-index: 1;
 }
 
-#lampAuthOverlay.lit .light-cone {
-  opacity: 1;
-}
-
-#lampAuthOverlay .shade-wrapper {
-  position: relative;
-  z-index: 4;
-  width: 186px;
-  height: 122px;
-  margin-bottom: -4px;
-  transform-origin: bottom center;
-  transition: transform 0.25s ease-out;
-  cursor: pointer;
-}
-
-#lampAuthOverlay .finial {
-  width: 8px;
-  height: 16px;
-  background: linear-gradient(90deg, #6e5832, #d4b06a, #5c4724);
-  border-radius: 4px 4px 0 0;
-  margin: 0 auto -2px;
-  position: relative;
-}
-
-#lampAuthOverlay .finial::after {
-  content: '';
+.mat-led-strip {
   position: absolute;
-  top: -5px;
-  left: 1px;
+  inset: -1px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, var(--red-neon), var(--green-neon), var(--red-neon));
+  opacity: 0.15;
+  filter: blur(4px);
+  transition: opacity 0.6s ease;
+}
+
+#lampAuthOverlay.lit .mat-led-strip {
+  opacity: 0.85;
+}
+
+/* Gaming PC Tower Chassis */
+.gaming-pc {
+  position: relative;
+  z-index: 2;
+  width: 320px;
+  height: 470px;
+  background: var(--chassis-dark);
+  border: 1px solid var(--chassis-border);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 0.25s ease-out, box-shadow 0.6s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+#lampAuthOverlay.lit .gaming-pc {
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.8),
+    -10px 0 35px rgba(255, 42, 95, 0.25),
+    15px 0 45px rgba(0, 255, 136, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* PC Top I/O Panel */
+.pc-top-panel {
+  height: 44px;
+  background: #171d28;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  position: relative;
+}
+
+.pc-power-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #0f131a;
+  color: rgba(255, 255, 255, 0.4);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.pc-power-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+#lampAuthOverlay.lit .pc-power-btn,
+.pc-power-btn.active {
+  background: #062315;
+  border-color: var(--green-neon);
+  color: var(--green-neon);
+  box-shadow: 0 0 14px var(--green-neon), inset 0 0 6px var(--green-neon);
+}
+
+.pc-top-mesh {
+  flex: 1;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  border-radius: 4px;
+}
+
+.pc-io-ports {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.io-port {
+  width: 8px;
+  height: 10px;
+  background: #090c12;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.io-jack {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #d4b06a;
+  background: #1f2838;
 }
 
-#lampAuthOverlay .shade {
-  width: 100%;
-  height: 100%;
-  clip-path: polygon(16% 0%, 84% 0%, 100% 100%, 0% 100%);
-  background: repeating-linear-gradient(
-    90deg,
-    #221d24 0px,
-    #2e2730 8px,
-    #1a161c 16px
-  );
+.io-jack.red { border: 1px solid var(--red-neon); }
+.io-jack.green { border: 1px solid var(--green-neon); }
+
+/* PC Main Body Split (Front Grille + Tempered Glass) */
+.pc-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 86px 1fr;
   position: relative;
-  box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.6);
-  transition: background 0.6s ease, filter 0.6s ease;
+  background: #0d1118;
 }
 
-#lampAuthOverlay.lit .shade {
-  background: repeating-linear-gradient(
-    90deg,
-    #e5a663 0px,
-    #ffdfb3 8px,
-    #c8823b 16px
-  );
-  filter: drop-shadow(0 0 28px rgba(255, 196, 120, 0.65));
+/* Front Grille with 3 RGB Intake Fans */
+.pc-front-panel {
+  background: #131822;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 14px 6px;
+  position: relative;
 }
 
-#lampAuthOverlay .shade-bottom-glow {
+.front-grille {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  align-items: center;
+}
+
+.rgb-fan {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #090c12;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9);
+}
+
+.fan-glow-ring {
   position: absolute;
-  bottom: -8px;
-  left: 4%;
-  width: 92%;
+  inset: 2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  opacity: 0.2;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* Fan 1: Vibrant Red Ring */
+.fan-glow-ring.red-ring {
+  border-color: var(--red-neon);
+}
+#lampAuthOverlay.lit .fan-glow-ring.red-ring {
+  opacity: 1;
+  box-shadow: 0 0 18px var(--red-neon), inset 0 0 10px var(--red-neon);
+}
+
+/* Fan 2: Vibrant Green Ring */
+.fan-glow-ring.green-ring {
+  border-color: var(--green-neon);
+}
+#lampAuthOverlay.lit .fan-glow-ring.green-ring {
+  opacity: 1;
+  box-shadow: 0 0 18px var(--green-neon), inset 0 0 10px var(--green-neon);
+}
+
+/* Fan 3: Dual-Tone Sync Ring */
+.fan-glow-ring.dual-ring {
+  border-color: var(--green-neon);
+  border-top-color: var(--red-neon);
+  border-right-color: var(--red-neon);
+}
+#lampAuthOverlay.lit .fan-glow-ring.dual-ring {
+  opacity: 1;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.6), inset 0 0 10px rgba(255, 42, 95, 0.6);
+  animation: dualRingSpin 4s linear infinite;
+}
+
+@keyframes dualRingSpin {
+  100% { transform: rotate(360deg); }
+}
+
+/* Fan Blades with Spinning Animation */
+.fan-blades {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.12) 0deg 45deg,
+    transparent 45deg 90deg,
+    rgba(255, 255, 255, 0.12) 90deg 135deg,
+    transparent 135deg 180deg,
+    rgba(255, 255, 255, 0.12) 180deg 225deg,
+    transparent 225deg 270deg,
+    rgba(255, 255, 255, 0.12) 270deg 315deg,
+    transparent 315deg 360deg
+  );
+  transition: filter 0.5s ease;
+}
+
+#lampAuthOverlay.lit .fan-blades {
+  animation: fanBladesSpin 1.8s linear infinite;
+}
+
+.rgb-fan[data-accent="red"] .fan-blades {
+  filter: drop-shadow(0 0 4px var(--red-neon));
+}
+.rgb-fan[data-accent="green"] .fan-blades {
+  filter: drop-shadow(0 0 4px var(--green-neon));
+}
+
+@keyframes fanBladesSpin {
+  100% { transform: rotate(360deg); }
+}
+
+.fan-hub {
+  position: absolute;
+  width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #2b232a;
-  z-index: 3;
-  transition: background 0.5s ease, box-shadow 0.5s ease;
-}
-
-#lampAuthOverlay.lit .shade-bottom-glow {
-  background: #fff3db;
-  box-shadow: 0 6px 28px 6px rgba(255, 206, 130, 0.85);
-}
-
-#lampAuthOverlay .stem-upper {
-  width: 8px;
-  height: 155px;
-  background: linear-gradient(90deg, #5e4b29, #cbb074, #4c3b1e);
-  z-index: 3;
-  position: relative;
-}
-
-#lampAuthOverlay .stem-collar {
-  width: 18px;
-  height: 22px;
-  background: linear-gradient(90deg, #5c4826, #dfbe78, #46351a);
-  border-radius: 3px;
-  z-index: 4;
-  position: relative;
-}
-
-#lampAuthOverlay .stem-collar::after {
-  content: '';
-  position: absolute;
-  right: -8px;
-  top: 7px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #cbb074;
-}
-
-#lampAuthOverlay .tripod {
-  position: relative;
-  width: 160px;
-  height: 215px;
-  z-index: 3;
-}
-
-#lampAuthOverlay .leg {
-  position: absolute;
-  top: 0;
-  width: 7px;
-  height: 215px;
-  background: linear-gradient(90deg, #3c2315, #7b4a2d, #2b170d);
-  border-radius: 0 0 3px 3px;
-  transform-origin: top center;
-}
-
-#lampAuthOverlay .leg::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 18px;
-  background: linear-gradient(90deg, #6e5832, #e5c685, #5c4724);
-  border-radius: 0 0 3px 3px;
-}
-
-#lampAuthOverlay .leg.left {
-  left: 72px;
-  transform: rotate(18deg);
-}
-
-#lampAuthOverlay .leg.right {
-  right: 72px;
-  transform: rotate(-18deg);
-}
-
-#lampAuthOverlay .leg.center {
-  left: 76.5px;
-  height: 198px;
-  width: 5px;
-  opacity: 0.7;
-  z-index: -1;
-}
-
-#lampAuthOverlay .floor-shadow {
-  width: 210px;
-  height: 16px;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, transparent 75%);
-  margin-top: -6px;
+  background: #1e2634;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   z-index: 2;
 }
 
-#chainCanvas {
+/* Front RGB Slash Strip */
+.front-rgb-slash {
   position: absolute;
-  top: 145px;
-  left: calc(50% + 14px);
-  width: 160px;
-  height: 260px;
-  z-index: 10;
-  cursor: grab;
-  touch-action: none;
+  top: 10px;
+  bottom: 10px;
+  right: -2px;
+  width: 3px;
+  background: linear-gradient(180deg, var(--red-neon), var(--green-neon));
+  border-radius: 2px;
+  opacity: 0.2;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
 }
 
-#chainCanvas:active {
-  cursor: grabbing;
+#lampAuthOverlay.lit .front-rgb-slash {
+  opacity: 1;
+  box-shadow: 0 0 10px var(--green-neon);
 }
 
-#lampAuthOverlay .pull-hint {
+/* Tempered Glass Window & Internal Hardware */
+.pc-glass-panel {
+  position: relative;
+  background: #090c12;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.glass-reflection {
   position: absolute;
-  top: 325px;
-  left: calc(50% + 62px);
-  font-size: 10px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.45);
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0) 55%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.internal-hardware {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+/* Motherboard Area & AIO Cooler */
+.mobo-area {
+  position: relative;
+  height: 130px;
+  background: #111622;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* AIO Pump Head */
+.aio-pump {
+  position: absolute;
+  left: 20px;
+  top: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #0b0f16;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.aio-ring.aio-green {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 2px solid var(--green-neon);
+  opacity: 0.2;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
+}
+
+#lampAuthOverlay.lit .aio-ring.aio-green {
+  opacity: 1;
+  box-shadow: 0 0 14px var(--green-neon), inset 0 0 8px var(--green-neon);
+  animation: aioPulse 3s infinite alternate ease-in-out;
+}
+
+.aio-core.aio-red {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--red-neon);
+  opacity: 0.2;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
+}
+
+#lampAuthOverlay.lit .aio-core.aio-red {
+  opacity: 1;
+  box-shadow: 0 0 14px var(--red-neon);
+}
+
+@keyframes aioPulse {
+  0% { transform: scale(0.95); }
+  100% { transform: scale(1.05); }
+}
+
+/* Liquid Coolant Braided Tubes */
+.liquid-tubes {
+  position: absolute;
+  left: 72px;
+  top: 18px;
+  width: 110px;
+  height: 60px;
+}
+
+.tube {
+  position: absolute;
+  height: 6px;
+  border-radius: 4px;
+  opacity: 0.2;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
+}
+
+.tube.tube-green {
+  top: 12px;
+  left: 0;
+  width: 90px;
+  background: linear-gradient(90deg, var(--green-neon), #00b359);
+  transform: rotate(18deg);
+}
+
+.tube.tube-red {
+  top: 30px;
+  left: 5px;
+  width: 95px;
+  background: linear-gradient(90deg, var(--red-neon), #cc1846);
+  transform: rotate(12deg);
+}
+
+#lampAuthOverlay.lit .tube.tube-green {
+  opacity: 1;
+  box-shadow: 0 0 12px var(--green-neon);
+}
+
+#lampAuthOverlay.lit .tube.tube-red {
+  opacity: 1;
+  box-shadow: 0 0 12px var(--red-neon);
+}
+
+/* RGB RAM Sticks */
+.ram-slots {
+  position: absolute;
+  right: 14px;
+  top: 20px;
+  display: flex;
+  gap: 5px;
+}
+
+.ram-stick {
+  width: 6px;
+  height: 52px;
+  border-radius: 3px;
+  background: #1a202c;
+  opacity: 0.25;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
+}
+
+.ram-stick.ram-red {
+  background: linear-gradient(180deg, var(--red-neon), #1a202c);
+}
+
+.ram-stick.ram-green {
+  background: linear-gradient(180deg, var(--green-neon), #1a202c);
+}
+
+#lampAuthOverlay.lit .ram-stick.ram-red {
+  opacity: 1;
+  box-shadow: 0 0 12px var(--red-neon);
+}
+
+#lampAuthOverlay.lit .ram-stick.ram-green {
+  opacity: 1;
+  box-shadow: 0 0 12px var(--green-neon);
+}
+
+/* RTX Gaming GPU Unit */
+.gpu-unit {
+  position: relative;
+  height: 84px;
+  background: #141b26;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gpu-backplate {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+}
+
+.gpu-logo {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.3);
+  transition: color 0.6s ease, text-shadow 0.6s ease;
+}
+
+#lampAuthOverlay.lit .gpu-logo {
+  color: #fff;
+  text-shadow: 0 0 10px var(--green-neon);
+}
+
+.gpu-led-line {
+  height: 3px;
+  flex: 1;
+  margin-left: 12px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--green-neon), var(--red-neon));
+  opacity: 0.2;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
+}
+
+#lampAuthOverlay.lit .gpu-led-line {
+  opacity: 1;
+  box-shadow: 0 0 12px var(--green-neon);
+}
+
+.gpu-fans {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.gpu-mini-fan {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+#lampAuthOverlay.lit .gpu-mini-fan {
+  animation: fanBladesSpin 2s linear infinite;
+  border-color: rgba(0, 255, 136, 0.4);
+}
+
+/* PSU Shroud */
+.psu-shroud {
+  height: 48px;
+  background: #10151f;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.shroud-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.shroud-led-strip {
+  width: 50px;
+  height: 2px;
+  background: var(--red-neon);
+  border-radius: 2px;
+  opacity: 0.2;
+  transition: opacity 0.6s ease, box-shadow 0.6s ease;
+}
+
+#lampAuthOverlay.lit .shroud-led-strip {
+  opacity: 1;
+  box-shadow: 0 0 8px var(--red-neon);
+}
+
+/* PC Base, Feet & Underglow */
+.pc-base {
+  height: 20px;
+  background: #090c12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: relative;
+}
+
+.pc-foot {
+  width: 24px;
+  height: 10px;
+  background: #1b212d;
+  border-radius: 2px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.6);
+}
+
+.pc-underglow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--red-neon), var(--green-neon));
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.6s ease;
+}
+
+#lampAuthOverlay.lit .pc-underglow {
+  opacity: 0.75;
+}
+
+/* Boot Switch Trigger Button */
+.rig-boot-hint {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 18, 26, 0.65);
+  backdrop-filter: blur(8px);
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
   cursor: pointer;
-  background: none;
-  border: none;
-  padding: 6px 8px;
-  transition: color 0.5s ease;
-  z-index: 12;
+  transition: all 0.3s ease;
 }
 
-#lampAuthOverlay.lit .pull-hint {
-  color: rgba(255, 224, 182, 0.62);
+.rig-boot-hint:hover {
+  border-color: var(--green-neon);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(0, 255, 136, 0.3);
+  transform: translateY(-1px);
 }
 
-#lampAuthOverlay .pull-hint::before {
-  content: '←';
-  font-size: 12px;
-  animation: lampNudge 1.8s infinite ease-in-out;
+#lampAuthOverlay.lit .rig-boot-hint {
+  border-color: rgba(0, 255, 136, 0.35);
+  color: #e5fffa;
 }
 
-@keyframes lampNudge {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(-5px); }
+.boot-icon {
+  font-size: 13px;
+  color: var(--green-neon);
 }
 
-/* Glassmorphism Auth Card */
+/* --------------------------------------------------------------------------
+   Right Section: Battlestation Curved Monitor Auth Terminal
+   -------------------------------------------------------------------------- */
 #lampAuthOverlay .login-card {
   width: 100%;
-  max-width: 430px;
-  margin: 0 auto;
-  padding: 2rem 2.15rem;
-  border-radius: 24px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  max-width: 460px;
+  padding: 2.2rem 2.4rem;
+  border-radius: 20px;
+  background: var(--card-glass);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
   box-shadow:
-    0 30px 60px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 232, 200, 0.2);
-  opacity: 0;
-  transform: translateY(24px) scale(0.96);
-  filter: blur(10px);
+    0 30px 70px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  opacity: 0.2;
+  transform: translateY(18px) scale(0.97);
+  filter: blur(6px);
   pointer-events: none;
   transition:
     opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.6s ease,
+    box-shadow 0.6s ease;
   user-select: text;
-  max-height: calc(100vh - 3rem);
+  max-height: calc(100vh - 4rem);
   overflow-y: auto;
+  position: relative;
 }
 
 #lampAuthOverlay.lit .login-card {
@@ -370,138 +843,194 @@
   transform: translateY(0) scale(1);
   filter: blur(0);
   pointer-events: auto;
+  border-color: rgba(0, 255, 136, 0.3);
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.75),
+    0 0 40px rgba(0, 255, 136, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
+/* Cyber Bezel Accent Bar */
+.monitor-bezel-accent {
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--green-neon), var(--red-neon), transparent);
+  border-radius: 2px;
+}
+
+/* Terminal Header */
 #lampAuthOverlay .card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.35rem;
 }
 
 #lampAuthOverlay .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: var(--text-muted);
-  font-weight: 600;
+  gap: 12px;
 }
 
 #lampAuthOverlay .brand-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: rgba(245, 179, 104, 0.16);
-  border: 1px solid rgba(245, 179, 104, 0.3);
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(0, 255, 136, 0.12);
+  border: 1px solid rgba(0, 255, 136, 0.35);
   display: grid;
   place-items: center;
-  color: var(--amber-glow);
+  color: var(--green-neon);
 }
 
-#lampAuthOverlay .status-pill {
+.brand-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #fff;
+}
+
+.brand-sub {
   font-size: 10px;
-  letter-spacing: 0.15em;
-  padding: 4px 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+
+/* Online / Standby Pill */
+#lampAuthOverlay .status-pill {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(245, 179, 104, 0.15);
-  border: 1px solid rgba(245, 179, 104, 0.35);
-  color: var(--amber-glow);
+  background: rgba(0, 255, 136, 0.12);
+  border: 1px solid rgba(0, 255, 136, 0.35);
+  color: var(--green-neon);
   display: flex;
   align-items: center;
   gap: 6px;
+  transition: all 0.3s ease;
 }
 
 #lampAuthOverlay .status-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--amber-glow);
-  box-shadow: 0 0 8px var(--amber-glow);
+  background: var(--green-neon);
+  box-shadow: 0 0 10px var(--green-neon);
 }
 
+/* Standby Status when Rig is Powered Off */
+#lampAuthOverlay:not(.lit) .status-pill {
+  background: rgba(255, 42, 95, 0.12);
+  border-color: rgba(255, 42, 95, 0.35);
+  color: var(--red-neon);
+}
+
+#lampAuthOverlay:not(.lit) .status-dot {
+  background: var(--red-neon);
+  box-shadow: 0 0 10px var(--red-neon);
+}
+
+/* Mode Switcher Tabs */
 #lampAuthOverlay .auth-mode-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 6px;
-  padding: 4px;
-  margin-bottom: 1.25rem;
+  padding: 5px;
+  margin-bottom: 1.35rem;
   border-radius: 12px;
-  background: rgba(15, 11, 10, 0.55);
+  background: rgba(10, 14, 20, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-#lampAuthOverlay .auth-mode-tabs.auth-mode-tabs-3 {
-  grid-template-columns: repeat(3, 1fr);
 }
 
 #lampAuthOverlay .auth-mode-tab {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  padding: 0.52rem 0.75rem;
-  border-radius: 9px;
+  letter-spacing: 0.04em;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#lampAuthOverlay .auth-mode-tab:hover {
+  color: #fff;
 }
 
 #lampAuthOverlay .auth-mode-tab.active {
-  background: linear-gradient(135deg, rgba(255, 212, 156, 0.24), rgba(243, 164, 76, 0.2));
-  color: #fff8f0;
-  border: 1px solid rgba(245, 179, 104, 0.35);
+  background: linear-gradient(135deg, rgba(0, 255, 136, 0.18), rgba(0, 255, 136, 0.08));
+  color: #ffffff;
+  border: 1px solid rgba(0, 255, 136, 0.4);
+  box-shadow: 0 4px 12px rgba(0, 255, 136, 0.15);
 }
 
-#lampAuthOverlay h1 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  font-size: 1.9rem;
-  line-height: 1.18;
+/* Console Greeting Headline */
+.console-greet h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.22;
   margin-bottom: 1.25rem;
-  color: #fff8f0;
+  color: #ffffff;
 }
 
-#lampAuthOverlay h1 span {
+.console-greet h1 span {
   display: block;
-  font-style: italic;
-  color: var(--amber-glow);
+  font-size: 0.94rem;
+  font-weight: 500;
+  margin-top: 4px;
+  color: var(--green-neon);
+  letter-spacing: 0.01em;
 }
 
+/* Feedback Messages */
 #lampAuthOverlay .auth-feedback {
   display: none;
-  padding: 0.7rem 0.9rem;
+  padding: 0.75rem 1rem;
   border-radius: 10px;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   line-height: 1.4;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
 }
 
 #lampAuthOverlay .auth-feedback.error {
   display: block;
-  background: rgba(239, 68, 68, 0.16);
-  border: 1px solid rgba(248, 113, 113, 0.35);
-  color: #fecaca;
+  background: rgba(255, 42, 95, 0.16);
+  border: 1px solid rgba(255, 42, 95, 0.45);
+  color: #ffd6df;
 }
 
 #lampAuthOverlay .auth-feedback.success {
   display: block;
-  background: rgba(52, 211, 153, 0.16);
-  border: 1px solid rgba(52, 211, 153, 0.38);
-  color: #a7f3d0;
+  background: rgba(0, 255, 136, 0.15);
+  border: 1px solid rgba(0, 255, 136, 0.45);
+  color: #c9ffea;
 }
 
+/* Form Fields */
 #lampAuthOverlay .field {
-  margin-bottom: 1rem;
+  margin-bottom: 1.05rem;
 }
 
 #lampAuthOverlay .field label {
   display: block;
-  font-size: 10px;
-  letter-spacing: 0.16em;
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
   color: var(--text-muted);
-  margin-bottom: 0.42rem;
+  margin-bottom: 0.45rem;
   font-weight: 600;
 }
 
@@ -514,31 +1043,32 @@
 #lampAuthOverlay .input-wrap svg {
   position: absolute;
   left: 14px;
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
   color: var(--text-muted);
   pointer-events: none;
 }
 
 #lampAuthOverlay .input-wrap input {
   width: 100%;
-  padding: 0.78rem 2.5rem 0.78rem 2.6rem;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(15, 11, 10, 0.6);
+  padding: 0.82rem 2.6rem 0.82rem 2.7rem;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 14, 20, 0.7);
   color: var(--text-main);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   outline: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 #lampAuthOverlay .input-wrap input::placeholder {
-  color: rgba(253, 246, 238, 0.34);
+  color: rgba(243, 246, 250, 0.35);
 }
 
 #lampAuthOverlay .input-wrap input:focus {
-  border-color: rgba(245, 179, 104, 0.65);
-  box-shadow: 0 0 0 3px rgba(245, 179, 104, 0.14);
+  border-color: var(--green-neon);
+  box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.22);
+  background: rgba(12, 18, 26, 0.85);
 }
 
 #lampAuthOverlay .toggle-pass {
@@ -549,21 +1079,20 @@
   color: var(--text-muted);
   cursor: pointer;
   padding: 4px;
-  display: grid;
-  place-items: center;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 #lampAuthOverlay .toggle-pass:hover {
   color: var(--text-main);
 }
 
+/* Row Options (Remember Me / Forgot Link) */
 #lampAuthOverlay .row-options {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0.9rem 0 1.2rem;
-  font-size: 0.8rem;
+  margin: 0.85rem 0 1.25rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
 
@@ -582,7 +1111,7 @@
   width: 34px;
   height: 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.18);
   position: relative;
   transition: background 0.25s ease;
 }
@@ -600,7 +1129,7 @@
 }
 
 #lampAuthOverlay .switch-label input:checked + .switch-track {
-  background: var(--amber-glow);
+  background: var(--green-neon);
 }
 
 #lampAuthOverlay .switch-label input:checked + .switch-track::after {
@@ -608,40 +1137,43 @@
 }
 
 #lampAuthOverlay .forgot-link {
-  color: var(--amber-glow);
+  color: var(--green-neon);
   text-decoration: none;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
+  font-weight: 500;
 }
 
 #lampAuthOverlay .forgot-link:hover {
   text-decoration: underline;
 }
 
+/* Primary Submit Button (Gaming High-Impact Action) */
 #lampAuthOverlay .btn-submit {
   width: 100%;
   padding: 0.88rem;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #ffd49c 0%, #f3a44c 100%);
-  color: #1f1308;
-  font-weight: 600;
-  font-size: 0.92rem;
+  background: linear-gradient(135deg, #00ff88 0%, #00c766 65%, #00994a 100%);
+  color: #04140c;
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: 0.02em;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  box-shadow: 0 10px 25px rgba(243, 164, 76, 0.32);
+  box-shadow: 0 10px 24px rgba(0, 255, 136, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
 #lampAuthOverlay .btn-submit:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 14px 30px rgba(243, 164, 76, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0, 255, 136, 0.5);
 }
 
 #lampAuthOverlay .btn-submit:disabled {
@@ -649,50 +1181,76 @@
   cursor: wait;
 }
 
+/* Divider */
 #lampAuthOverlay .divider {
+  position: relative;
   text-align: center;
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  color: var(--text-muted);
-  margin: 1.15rem 0 0.9rem;
+  margin: 1.25rem 0 1rem;
 }
 
+#lampAuthOverlay .divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+#lampAuthOverlay .divider span {
+  position: relative;
+  background: #0d121b;
+  padding: 0 12px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+/* Google Sign-In Button */
 #lampAuthOverlay .btn-google {
   width: 100%;
-  padding: 0.72rem 1rem;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
+  padding: 0.78rem 1rem;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text-main);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  gap: 10px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-#lampAuthOverlay .btn-google:hover {
+#lampAuthOverlay .btn-google:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 224, 185, 0.3);
+  border-color: rgba(0, 255, 136, 0.4);
+  transform: translateY(-1px);
 }
 
+#lampAuthOverlay .btn-google:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Footer Link */
 #lampAuthOverlay .card-footer {
   text-align: center;
-  margin-top: 1.15rem;
-  font-size: 0.8rem;
+  margin-top: 1.25rem;
+  font-size: 0.84rem;
   color: var(--text-muted);
 }
 
 #lampAuthOverlay .card-footer button {
-  color: var(--amber-glow);
+  color: var(--green-neon);
   background: none;
   border: none;
   cursor: pointer;
   font-size: inherit;
-  font-weight: 500;
+  font-weight: 600;
   padding: 0;
 }
 
@@ -700,6 +1258,9 @@
   text-decoration: underline;
 }
 
+/* --------------------------------------------------------------------------
+   Signed-In Player Panel
+   -------------------------------------------------------------------------- */
 #lampAuthOverlay .signed-in-panel {
   display: flex;
   flex-direction: column;
@@ -707,32 +1268,79 @@
 }
 
 #lampAuthOverlay .signed-in-email {
-  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1rem 1.15rem;
   border-radius: 12px;
-  background: rgba(15, 11, 10, 0.55);
-  border: 1px solid rgba(245, 179, 104, 0.28);
-  color: #fff8f0;
-  font-size: 0.9rem;
-  word-break: break-word;
+  background: rgba(10, 14, 20, 0.7);
+  border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.player-avatar-mini {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 255, 136, 0.15);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+
+.player-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.player-info-text strong {
+  font-size: 0.95rem;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-email-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.verify-warning {
+  font-size: 0.84rem;
+  color: #ff99aa;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 42, 95, 0.15);
+  border: 1px solid rgba(255, 42, 95, 0.3);
 }
 
 #lampAuthOverlay .btn-secondary {
   width: 100%;
-  padding: 0.82rem;
+  padding: 0.85rem;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
   color: var(--text-main);
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 #lampAuthOverlay .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
 }
 
-@media (max-width: 820px) {
+/* --------------------------------------------------------------------------
+   Mobile Responsive Optimizations
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
   #lampAuthOverlay {
     overflow-y: auto;
     align-items: flex-start;
@@ -740,13 +1348,49 @@
 
   #lampAuthOverlay .stage {
     grid-template-columns: 1fr;
-    gap: 0.5rem;
-    padding: 4rem 1.25rem 2rem;
+    gap: 1.5rem;
+    padding: 5rem 1.25rem 2.5rem;
   }
 
-  #lampAuthOverlay .lamp-container {
-    height: 340px;
-    transform: scale(0.76);
+  .pc-rig-container {
+    transform: scale(0.85);
     margin-bottom: -1.5rem;
+  }
+
+  .desk-mat {
+    width: 340px;
+  }
+
+  .gaming-pc {
+    width: 290px;
+    height: 420px;
+  }
+
+  #lampAuthOverlay .login-card {
+    max-width: 100%;
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pc-rig-container {
+    transform: scale(0.74);
+    margin-bottom: -2.5rem;
+  }
+
+  .lamp-back-btn {
+    top: 14px;
+    left: 14px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  #lampAuthOverlay .login-card {
+    padding: 1.5rem 1.2rem;
+    border-radius: 16px;
+  }
+
+  .console-greet h1 {
+    font-size: 1.45rem;
   }
 }

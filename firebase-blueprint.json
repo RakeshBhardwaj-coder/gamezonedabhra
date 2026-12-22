@@ -24,6 +24,11 @@
           "description": "Player email address.",
           "maxLength": 254
         },
+        "role": {
+          "type": "string",
+          "enum": ["user", "owner"],
+          "description": "Account role stored in Firestore ('user' or 'owner')."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
@@ -35,7 +40,7 @@
           "description": "Server timestamp when the profile was last updated."
         }
       },
-      "required": ["uid", "username", "email", "createdAt", "updatedAt"]
+      "required": ["uid", "username", "email", "role", "createdAt", "updatedAt"]
     },
     "SiteConfig": {
       "title": "SiteConfig",

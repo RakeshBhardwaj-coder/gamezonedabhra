@@ -1,5 +1,6 @@
 {
   "firestore": {
+    "database": "ai-studio-gamezone-2aaf7ab9-aa26-4c27-99b5-f9f8cb6ad1a6",
     "rules": "firestore.rules"
   },
   "hosting": {

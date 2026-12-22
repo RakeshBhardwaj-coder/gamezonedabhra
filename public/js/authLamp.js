@@ -1,5 +1,5 @@
 let lampInitialized = false;
-let lampLit = false;
+let lampLit = true; // Default to powered ON gaming rig so the gamer immediately sees the red and green lights
 let animFrameId = null;
 let currentAuthMode = 'login';
 let deps = null;
@@ -15,47 +15,159 @@ function createOverlayMarkup() {
   }
 
   overlay.innerHTML = `
-    <div class="ambient-room"></div>
+    <!-- Dual-tone blurred red & green ambient room light -->
+    <div class="ambient-room">
+      <div class="glow-orb red-blur"></div>
+      <div class="glow-orb green-blur"></div>
+      <div class="glow-orb under-desk-blur"></div>
+      <div class="ambient-grid"></div>
+    </div>
+
+    <!-- Cyber sparks & RGB dust canvas -->
     <canvas id="lampParticles"></canvas>
-    <button type="button" class="lamp-back-btn" id="lampBackBtn">← Back to GameZone</button>
+
+    <button type="button" class="lamp-back-btn" id="lampBackBtn" aria-label="Back to GameZone">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      <span>Back to GameZone</span>
+    </button>
 
     <main class="stage">
-      <section class="lamp-container" id="lampContainer">
-        <div class="light-cone"></div>
-
-        <div class="shade-wrapper" id="shadeWrapper" title="Click or pull the chain to toggle light">
-          <div class="finial"></div>
-          <div class="shade"></div>
-          <div class="shade-bottom-glow"></div>
+      <!-- Left: Interactive Gaming PC Rig -->
+      <section class="pc-rig-container" id="pcRigContainer">
+        <!-- Desk Surface with LED Edge Strip -->
+        <div class="desk-mat">
+          <div class="mat-led-strip"></div>
         </div>
 
-        <div class="stem-upper"></div>
-        <div class="stem-collar"></div>
+        <!-- Gaming PC Tower Chassis -->
+        <div class="gaming-pc" id="gamingPcChassis" title="Click Power Button or PC Case to toggle rig power">
+          <!-- Top I/O Panel -->
+          <div class="pc-top-panel">
+            <button type="button" class="pc-power-btn" id="pcPowerBtn" title="Power On / Boot Rig" aria-label="Power Button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                <line x1="12" y1="2" x2="12" y2="12"></line>
+              </svg>
+            </button>
+            <div class="pc-top-mesh"></div>
+            <div class="pc-io-ports">
+              <span class="io-port"></span>
+              <span class="io-port"></span>
+              <span class="io-jack red"></span>
+              <span class="io-jack green"></span>
+            </div>
+          </div>
 
-        <div class="tripod">
-          <div class="leg left"></div>
-          <div class="leg center"></div>
-          <div class="leg right"></div>
+          <div class="pc-body">
+            <!-- Front Panel with 3 Triple RGB Intake Fans -->
+            <div class="pc-front-panel">
+              <div class="front-grille">
+                <!-- Fan 1: Vibrant Red Ring -->
+                <div class="rgb-fan fan-top" data-accent="red">
+                  <div class="fan-glow-ring red-ring"></div>
+                  <div class="fan-blades"></div>
+                  <div class="fan-hub"></div>
+                </div>
+                <!-- Fan 2: Vibrant Green Ring -->
+                <div class="rgb-fan fan-mid" data-accent="green">
+                  <div class="fan-glow-ring green-ring"></div>
+                  <div class="fan-blades"></div>
+                  <div class="fan-hub"></div>
+                </div>
+                <!-- Fan 3: Dual Red / Green Sync Ring -->
+                <div class="rgb-fan fan-bot" data-accent="dual">
+                  <div class="fan-glow-ring dual-ring"></div>
+                  <div class="fan-blades"></div>
+                  <div class="fan-hub"></div>
+                </div>
+              </div>
+              <div class="front-rgb-slash"></div>
+            </div>
+
+            <!-- Tempered Glass Window with Liquid Cooling & Components -->
+            <div class="pc-glass-panel">
+              <div class="glass-reflection"></div>
+              <div class="internal-hardware">
+                <!-- Motherboard & Liquid Cooler -->
+                <div class="mobo-area">
+                  <div class="aio-pump">
+                    <div class="aio-ring aio-green"></div>
+                    <div class="aio-core aio-red"></div>
+                  </div>
+                  <!-- Liquid Cooling Tubes (Neon Green and Red Coolant) -->
+                  <div class="liquid-tubes">
+                    <div class="tube tube-green"></div>
+                    <div class="tube tube-red"></div>
+                  </div>
+                  <!-- High-speed RGB RAM -->
+                  <div class="ram-slots">
+                    <span class="ram-stick ram-red"></span>
+                    <span class="ram-stick ram-green"></span>
+                  </div>
+                </div>
+
+                <!-- RTX Gaming GPU with RGB Backplate -->
+                <div class="gpu-unit">
+                  <div class="gpu-backplate">
+                    <span class="gpu-logo">RTX GAMING</span>
+                    <span class="gpu-led-line"></span>
+                  </div>
+                  <div class="gpu-fans">
+                    <span class="gpu-mini-fan"></span>
+                    <span class="gpu-mini-fan"></span>
+                  </div>
+                </div>
+
+                <!-- PSU Shroud with Branding -->
+                <div class="psu-shroud">
+                  <span class="shroud-badge">GAMEZONE RIG 850W</span>
+                  <div class="shroud-led-strip"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Base with Cyber Feet & Underglow -->
+          <div class="pc-base">
+            <div class="pc-foot left"></div>
+            <div class="pc-underglow"></div>
+            <div class="pc-foot right"></div>
+          </div>
         </div>
-        <div class="floor-shadow"></div>
 
-        <canvas id="chainCanvas" width="160" height="260"></canvas>
-        <button type="button" class="pull-hint" id="pullHint">PULL THE CHAIN</button>
+        <!-- Interactive Boot Switch -->
+        <button type="button" class="rig-boot-hint" id="rigBootHint">
+          <span class="boot-icon">⚡</span>
+          <span class="boot-label" id="rigBootLabel">RIG ONLINE • CLICK TO TOGGLE</span>
+        </button>
       </section>
 
+      <!-- Right: Gaming Monitor Console Auth Card -->
       <section class="login-card" id="lampAuthCard">
+        <div class="monitor-bezel-accent"></div>
         <div class="card-header">
           <div class="brand">
-            <div class="brand-icon">✦</div>
-            <span>GAMEZONE STUDIO</span>
+            <div class="brand-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="6" width="20" height="12" rx="3"/>
+                <path d="M6 12h4m-2-2v4m7-3h.01m3 2h.01"/>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <span class="brand-title">GAMEZONE RIG</span>
+              <span class="brand-sub">BATTLESTATION CONSOLE</span>
+            </div>
           </div>
-          <div class="status-pill">
+          <div class="status-pill" id="pcStatusPill">
             <span class="status-dot"></span>
-            <span id="lampStatusText">LIT</span>
+            <span id="lampStatusText">ONLINE</span>
           </div>
         </div>
 
         <div id="lampAuthBody"></div>
+        <div class="monitor-chin"></div>
       </section>
     </main>
   `;
@@ -82,72 +194,37 @@ function renderCardContent() {
   if (!bodyEl || !deps) return;
 
   const user = deps.auth.currentUser;
-  const ownerEmailAddress = deps.ownerEmail || 'rb610883@gmail.com';
-  const isOwnerMatch = Boolean(user && typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(user.email));
-  const isOwner = Boolean(
-    user &&
-    (typeof deps.isVerifiedOwner === 'function'
-      ? deps.isVerifiedOwner(user)
-      : isOwnerMatch && user.emailVerified === true)
-  );
 
   if (user) {
-    const safeName = (user.displayName || user.email || 'Player').replace(/[&<>"']/g, (ch) => ({
+    const safeName = (user.displayName || 'Player').replace(/[&<>"']/g, (ch) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
-    const safeEmail = (user.email || '').replace(/[&<>"']/g, (ch) => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
+
     bodyEl.innerHTML = `
-      <h1>
-        Welcome back.
-        <span>${isOwner ? 'Owner Studio unlocked.' : 'You’re already signed in.'}</span>
-      </h1>
+      <div class="console-greet">
+        <h1>
+          Player Connected.
+          <span>You’re ready to game.</span>
+        </h1>
+      </div>
       <div id="lampAuthFeedback" class="auth-feedback"></div>
       <div class="signed-in-panel">
         <div class="signed-in-email">
-          Signed in as <strong>${safeName}</strong><br>
-          <span style="opacity:0.7;font-size:0.82rem;">${safeEmail}</span>
+          <div class="player-avatar-mini">🎮</div>
+          <div class="player-info-text">
+            <strong>${safeName}</strong>
+          </div>
         </div>
-        ${isOwnerMatch && !isOwner ? `
-        <div style="font-size:0.82rem;color:#fca5a5;margin-bottom:8px;">
-          Verify <strong>${ownerEmailAddress}</strong> or sign in with Google to unlock Owner Studio.
-        </div>
-        <button type="button" class="btn-secondary" id="lampVerifyOwnerBtn">Resend Verification Email</button>` : ''}
-        ${isOwner ? `
-        <button type="button" class="btn-submit" id="lampGoOwnerBtn">
-          <span>Open Owner Dashboard</span>
-          <span>→</span>
-        </button>` : ''}
-        <button type="button" class="${isOwner ? 'btn-secondary' : 'btn-submit'}" id="lampGoProfileBtn">
-          <span>Open Player Profile</span>
+        <button type="button" class="btn-submit" id="lampGoSiteBtn">
+          <span>Back to GameZone</span>
           <span>→</span>
         </button>
         <button type="button" class="btn-secondary" id="lampSignOutBtn">Sign Out</button>
       </div>
     `;
 
-    document.getElementById('lampVerifyOwnerBtn')?.addEventListener('click', async () => {
-      try {
-        await deps.sendEmailVerification(user);
-        showFeedback(`Verification email sent to ${ownerEmailAddress}.`, 'success');
-      } catch (err) {
-        showFeedback(err.message || 'Could not send verification email.');
-      }
-    });
-
-    document.getElementById('lampGoOwnerBtn')?.addEventListener('click', () => {
+    document.getElementById('lampGoSiteBtn')?.addEventListener('click', () => {
       closeAuthLamp();
-      if (typeof deps.onOpenOwnerDashboard === 'function') {
-        deps.onOpenOwnerDashboard();
-      }
-    });
-
-    document.getElementById('lampGoProfileBtn')?.addEventListener('click', () => {
-      closeAuthLamp();
-      if (typeof deps.onOpenProfile === 'function') {
-        deps.onOpenProfile();
-      }
     });
 
     document.getElementById('lampSignOutBtn')?.addEventListener('click', async () => {
@@ -163,10 +240,13 @@ function renderCardContent() {
 
   const tabsHtml = currentAuthMode !== 'forgot'
     ? `
-      <div class="auth-mode-tabs auth-mode-tabs-3" role="tablist">
-        <button type="button" class="auth-mode-tab ${currentAuthMode === 'login' ? 'active' : ''}" data-mode="login">Login</button>
-        <button type="button" class="auth-mode-tab ${currentAuthMode === 'signup' ? 'active' : ''}" data-mode="signup">Sign Up</button>
-        <button type="button" class="auth-mode-tab ${currentAuthMode === 'owner' ? 'active' : ''}" data-mode="owner">Owner</button>
+      <div class="auth-mode-tabs auth-mode-tabs-2" role="tablist">
+        <button type="button" class="auth-mode-tab ${currentAuthMode === 'login' ? 'active' : ''}" data-mode="login">
+          <span>Login</span>
+        </button>
+        <button type="button" class="auth-mode-tab ${currentAuthMode === 'signup' ? 'active' : ''}" data-mode="signup">
+          <span>Sign Up</span>
+        </button>
       </div>
     `
     : '';
@@ -174,20 +254,22 @@ function renderCardContent() {
   if (currentAuthMode === 'login') {
     bodyEl.innerHTML = `
       ${tabsHtml}
-      <h1>
-        Welcome back.
-        <span>The light’s on for you.</span>
-      </h1>
+      <div class="console-greet">
+        <h1>
+          Boot Into GameZone.
+          <span>Rig initialized & ready.</span>
+        </h1>
+      </div>
       <div id="lampAuthFeedback" class="auth-feedback"></div>
       <form id="lampLoginForm">
         <div class="field">
-          <label for="lampLoginEmail">EMAIL</label>
+          <label for="lampLoginEmail">EMAIL ADDRESS</label>
           <div class="input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="4" width="20" height="16" rx="2"/>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
-            <input id="lampLoginEmail" type="email" placeholder="you@gamezone.com" required />
+            <input id="lampLoginEmail" type="email" placeholder="gamer@gamezone.com" required autocomplete="email" />
           </div>
         </div>
 
@@ -198,7 +280,7 @@ function renderCardContent() {
               <rect x="3" y="11" width="18" height="11" rx="2"/>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
-            <input id="lampLoginPassword" type="password" placeholder="••••••••••" required />
+            <input id="lampLoginPassword" type="password" placeholder="••••••••••" required autocomplete="current-password" />
             <button type="button" class="toggle-pass" data-target="lampLoginPassword" aria-label="Show password">👁</button>
           </div>
         </div>
@@ -213,163 +295,122 @@ function renderCardContent() {
         </div>
 
         <button type="submit" class="btn-submit" id="lampSubmitBtn">
-          <span>Sign in</span>
+          <span>Power On & Sign In</span>
           <span>→</span>
         </button>
 
-        <div class="divider">OR CONTINUE WITH</div>
+        <div class="divider"><span>OR QUICK CONNECT WITH</span></div>
 
         <button type="button" class="btn-google" id="lampGoogleBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+          </svg>
           <span>Continue with Google</span>
         </button>
 
         <p class="card-footer">
-          New to GameZone? <button type="button" id="lampToSignupBtn">Create an account</button>
-        </p>
-      </form>
-    `;
-  } else if (currentAuthMode === 'owner') {
-    bodyEl.innerHTML = `
-      ${tabsHtml}
-      <h1>
-        Owner Studio.
-        <span>Single owner: ${ownerEmailAddress}</span>
-      </h1>
-      <div id="lampAuthFeedback" class="auth-feedback"></div>
-      <form id="lampLoginForm">
-        <div class="field">
-          <label for="lampLoginEmail">OWNER EMAIL</label>
-          <div class="input-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            <input id="lampLoginEmail" type="email" value="${ownerEmailAddress}" readonly required />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="lampLoginPassword">PASSWORD</label>
-          <div class="input-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-            <input id="lampLoginPassword" type="password" placeholder="••••••••••" required />
-            <button type="button" class="toggle-pass" data-target="lampLoginPassword" aria-label="Show password">👁</button>
-          </div>
-        </div>
-
-        <div class="row-options">
-          <label class="switch-label">
-            <input type="checkbox" id="lampKeepSignedIn" checked />
-            <span class="switch-track"></span>
-            <span>Keep me signed in</span>
-          </label>
-          <button type="button" class="forgot-link" id="lampToForgotBtn">Forgot password?</button>
-        </div>
-
-        <button type="submit" class="btn-submit" id="lampSubmitBtn">
-          <span>Sign in as Owner</span>
-          <span>→</span>
-        </button>
-
-        <div class="divider">OR SIGN IN WITH GOOGLE</div>
-
-        <button type="button" class="btn-google" id="lampGoogleBtn">
-          <span>Continue with Google (Owner)</span>
-        </button>
-
-        <p class="card-footer">
-          Regular player? <button type="button" id="lampToLoginBtn">Player Sign in</button>
+          New player? <button type="button" id="lampToSignupBtn">Create Rig Profile</button>
         </p>
       </form>
     `;
   } else if (currentAuthMode === 'signup') {
     bodyEl.innerHTML = `
       ${tabsHtml}
-      <h1>
-        Join GameZone.
-        <span>Step into the arena.</span>
-      </h1>
+      <div class="console-greet">
+        <h1>
+          Create Player Rig.
+          <span>Step into the battle arena.</span>
+        </h1>
+      </div>
       <div id="lampAuthFeedback" class="auth-feedback"></div>
       <form id="lampSignupForm">
         <div class="field">
-          <label for="lampSignupUsername">PLAYER NAME</label>
+          <label for="lampSignupUsername">GAMER HANDLE / NAME</label>
           <div class="input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
               <circle cx="12" cy="7" r="4"/>
             </svg>
-            <input id="lampSignupUsername" type="text" placeholder="ShadowBlade" required minlength="2" />
+            <input id="lampSignupUsername" type="text" placeholder="CyberStriker" required minlength="2" autocomplete="nickname" />
           </div>
         </div>
 
         <div class="field">
-          <label for="lampSignupEmail">EMAIL</label>
+          <label for="lampSignupEmail">EMAIL ADDRESS</label>
           <div class="input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="4" width="20" height="16" rx="2"/>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
-            <input id="lampSignupEmail" type="email" placeholder="you@gmail.com" required />
+            <input id="lampSignupEmail" type="email" placeholder="you@gamezone.com" required autocomplete="email" />
           </div>
         </div>
 
         <div class="field">
-          <label for="lampSignupPassword">PASSWORD</label>
+          <label for="lampSignupPassword">RIG PASSWORD</label>
           <div class="input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="11" width="18" height="11" rx="2"/>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
-            <input id="lampSignupPassword" type="password" placeholder="At least 6 characters" required minlength="6" />
+            <input id="lampSignupPassword" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="new-password" />
             <button type="button" class="toggle-pass" data-target="lampSignupPassword" aria-label="Show password">👁</button>
           </div>
         </div>
 
         <button type="submit" class="btn-submit" id="lampSubmitBtn">
-          <span>Create account</span>
+          <span>Create Account & Play</span>
           <span>→</span>
         </button>
 
-        <div class="divider">OR CONTINUE WITH</div>
+        <div class="divider"><span>OR QUICK CONNECT WITH</span></div>
 
         <button type="button" class="btn-google" id="lampGoogleBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+          </svg>
           <span>Continue with Google</span>
         </button>
 
         <p class="card-footer">
-          Already have an account? <button type="button" id="lampToLoginBtn">Sign in</button>
+          Already an active player? <button type="button" id="lampToLoginBtn">Sign In</button>
         </p>
       </form>
     `;
   } else {
     bodyEl.innerHTML = `
-      <h1>
-        Reset password.
-        <span>We’ll send a recovery link.</span>
-      </h1>
+      <div class="console-greet">
+        <h1>
+          Recover Rig Access.
+          <span>We’ll send a secure password reset link.</span>
+        </h1>
+      </div>
       <div id="lampAuthFeedback" class="auth-feedback"></div>
       <form id="lampForgotForm">
         <div class="field">
-          <label for="lampForgotEmail">EMAIL</label>
+          <label for="lampForgotEmail">YOUR REGISTERED EMAIL</label>
           <div class="input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="4" width="20" height="16" rx="2"/>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
             </svg>
-            <input id="lampForgotEmail" type="email" placeholder="you@gamezone.com" required />
+            <input id="lampForgotEmail" type="email" placeholder="gamer@gamezone.com" required autocomplete="email" />
           </div>
         </div>
 
         <button type="submit" class="btn-submit" id="lampSubmitBtn">
-          <span>Send reset link</span>
+          <span>Send Recovery Email</span>
           <span>→</span>
         </button>
 
         <p class="card-footer">
-          Remembered your password? <button type="button" id="lampToLoginBtn">Back to Sign in</button>
+          Remembered your password? <button type="button" id="lampToLoginBtn">Return to Sign In</button>
         </p>
       </form>
     `;
@@ -416,7 +457,6 @@ function wireCardEvents() {
     renderCardContent();
   });
 
-  const ownerEmailAddress = deps.ownerEmail || 'rb610883@gmail.com';
   const googleBtn = document.getElementById('lampGoogleBtn');
   if (googleBtn) {
     googleBtn.addEventListener('click', async () => {
@@ -424,22 +464,8 @@ function wireCardEvents() {
       googleBtn.disabled = true;
       try {
         const provider = new deps.GoogleAuthProvider();
-        if (currentAuthMode === 'owner') {
-          provider.setCustomParameters({ login_hint: ownerEmailAddress });
-        }
         const result = await deps.signInWithPopup(deps.auth, provider);
         const user = result.user;
-        const isOwnerAccount = Boolean(
-          typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(user?.email)
-        );
-
-        if (currentAuthMode === 'owner' && !isOwnerAccount) {
-          const msg = `Access denied: Only ${ownerEmailAddress} is the owner of GameZone.`;
-          pendingFeedback = { message: msg, type: 'error' };
-          await deps.signOut(deps.auth);
-          showFeedback(msg);
-          return;
-        }
 
         const userPath = `users/${user.uid}`;
         const userRef = deps.doc(deps.db, 'users', user.uid);
@@ -455,12 +481,19 @@ function wireCardEvents() {
           deps.handleFirestoreError(fsErr, deps.OperationType.GET, userPath);
         }
 
+        const isBootstrapped =
+          typeof deps.isOwnerEmail === 'function' &&
+          deps.isOwnerEmail(safeEmail) &&
+          user.emailVerified === true;
+        const defaultRole = isBootstrapped ? 'owner' : 'user';
+
         if (!existingSnap || !existingSnap.exists()) {
           try {
             await deps.setDoc(userRef, {
               uid: user.uid,
               username: safeUsername,
               email: safeEmail,
+              role: defaultRole,
               createdAt: deps.serverTimestamp(),
               updatedAt: deps.serverTimestamp(),
             });
@@ -468,22 +501,22 @@ function wireCardEvents() {
             deps.handleFirestoreError(fsErr, deps.OperationType.CREATE, userPath);
           }
         } else {
+          const existingData = existingSnap.data() || {};
+          const updatePayload = {
+            username: safeUsername,
+            email: safeEmail,
+            updatedAt: deps.serverTimestamp(),
+          };
+          if (!existingData.role || (isBootstrapped && existingData.role !== 'owner')) {
+            updatePayload.role = defaultRole;
+          }
           try {
-            await deps.updateDoc(userRef, {
-              username: safeUsername,
-              email: safeEmail,
-              updatedAt: deps.serverTimestamp(),
-            });
+            await deps.updateDoc(userRef, updatePayload);
           } catch (fsErr) {
             deps.handleFirestoreError(fsErr, deps.OperationType.UPDATE, userPath);
           }
         }
         closeAuthLamp();
-        if (currentAuthMode === 'owner' && isOwnerAccount) {
-          if (typeof deps.onOpenOwnerDashboard === 'function') {
-            deps.onOpenOwnerDashboard();
-          }
-        }
       } catch (error) {
         console.error('Google sign-in error:', error);
         showFeedback(error.message || 'Google sign-in failed.');
@@ -503,11 +536,6 @@ function wireCardEvents() {
       const keepSignedIn = document.getElementById('lampKeepSignedIn')?.checked ?? true;
       const submitBtn = document.getElementById('lampSubmitBtn');
 
-      if (currentAuthMode === 'owner' && !(typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(email))) {
-        showFeedback(`Access denied: Only ${ownerEmailAddress} is authorized as Owner.`);
-        return;
-      }
-
       if (submitBtn) submitBtn.disabled = true;
       try {
         if (deps.setPersistence && deps.browserLocalPersistence && deps.browserSessionPersistence) {
@@ -516,35 +544,11 @@ function wireCardEvents() {
             keepSignedIn ? deps.browserLocalPersistence : deps.browserSessionPersistence
           );
         }
-        const cred = await deps.signInWithEmailAndPassword(deps.auth, email, password);
-        const signedInOwner = Boolean(
-          typeof deps.isVerifiedOwner === 'function'
-            ? deps.isVerifiedOwner(cred.user)
-            : (typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(cred.user?.email) && cred.user?.emailVerified === true)
-        );
-        const isOwnerMatch = Boolean(
-          typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(cred.user?.email)
-        );
-
-        if (currentAuthMode === 'owner' && !isOwnerMatch) {
-          const msg = `Access denied: Only ${ownerEmailAddress} is authorized as Owner.`;
-          pendingFeedback = { message: msg, type: 'error' };
-          await deps.signOut(deps.auth);
-          showFeedback(msg);
-        } else if (isOwnerMatch && !signedInOwner) {
-          showFeedback(`Please verify ${ownerEmailAddress} or sign in with Google to unlock Owner Studio.`);
-        } else {
-          showFeedback(
-            signedInOwner ? 'Owner Studio unlocked! Opening dashboard...' : 'Signed in! Returning to GameZone...',
-            'success'
-          );
-          setTimeout(() => {
-            closeAuthLamp();
-            if (signedInOwner && typeof deps.onOpenOwnerDashboard === 'function') {
-              deps.onOpenOwnerDashboard();
-            }
-          }, 650);
-        }
+        await deps.signInWithEmailAndPassword(deps.auth, email, password);
+        showFeedback('Rig connected! Welcome to Game Zone Dabra...', 'success');
+        setTimeout(() => {
+          closeAuthLamp();
+        }, 650);
       } catch (error) {
         console.error('Login error:', error.code, error.message);
         if (error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
@@ -569,7 +573,7 @@ function wireCardEvents() {
       const submitBtn = document.getElementById('lampSubmitBtn');
 
       if (typeof deps.isOwnerEmail === 'function' && deps.isOwnerEmail(email)) {
-        showFeedback(`The address ${ownerEmailAddress} is reserved for the site owner. Use the Owner tab with Google Sign-In.`);
+        showFeedback('That email is already registered. Please sign in instead.');
         return;
       }
 
@@ -586,6 +590,7 @@ function wireCardEvents() {
             uid: user.uid,
             username: safeUsername,
             email: safeEmail,
+            role: 'user',
             createdAt: deps.serverTimestamp(),
             updatedAt: deps.serverTimestamp(),
           });
@@ -593,7 +598,7 @@ function wireCardEvents() {
           deps.handleFirestoreError(fsErr, deps.OperationType.CREATE, userPath);
         }
         deps.sendEmailVerification(user).catch(() => {});
-        showFeedback('Account created! Welcome to GameZone.', 'success');
+        showFeedback('Player account created! Welcome to GameZone.', 'success');
         setTimeout(() => {
           closeAuthLamp();
         }, 900);
@@ -636,174 +641,63 @@ function wireCardEvents() {
 
 function setupLampPhysicsAndParticles() {
   const overlay = document.getElementById('lampAuthOverlay');
-  const pullHint = document.getElementById('pullHint');
-  const shadeWrapper = document.getElementById('shadeWrapper');
-  const chainCanvas = document.getElementById('chainCanvas');
-  const cCtx = chainCanvas.getContext('2d');
+  const pcPowerBtn = document.getElementById('pcPowerBtn');
+  const rigBootHint = document.getElementById('rigBootHint');
+  const rigBootLabel = document.getElementById('rigBootLabel');
+  const gamingPcChassis = document.getElementById('gamingPcChassis');
+  const pcStatusText = document.getElementById('lampStatusText');
   const pCanvas = document.getElementById('lampParticles');
   const pCtx = pCanvas.getContext('2d');
 
   function setLit(nextLit) {
     lampLit = Boolean(nextLit);
     overlay.classList.toggle('lit', lampLit);
-    if (pullHint) {
-      pullHint.textContent = lampLit ? 'PULL AGAIN TO DIM' : 'PULL THE CHAIN';
+    if (rigBootLabel) {
+      rigBootLabel.textContent = lampLit ? 'RIG ONLINE • CLICK TO TOGGLE' : 'RIG STANDBY • CLICK TO POWER ON';
+    }
+    if (pcStatusText) {
+      pcStatusText.textContent = lampLit ? 'ONLINE' : 'STANDBY';
+    }
+    if (pcPowerBtn) {
+      pcPowerBtn.classList.toggle('active', lampLit);
     }
   }
 
-  function toggleLamp() {
+  function togglePower() {
     setLit(!lampLit);
   }
 
-  pullHint?.addEventListener('click', toggleLamp);
-  shadeWrapper?.addEventListener('click', toggleLamp);
+  // Set initial lit state
+  setLit(true);
+
+  pcPowerBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePower();
+  });
+
+  rigBootHint?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePower();
+  });
+
+  gamingPcChassis?.addEventListener('click', (e) => {
+    // If not clicking a button directly, toggle power
+    if (!e.target.closest('button')) {
+      togglePower();
+    }
+  });
 
   document.getElementById('lampBackBtn')?.addEventListener('click', closeAuthLamp);
 
+  // Subtle 3D tilt tracking for mouse on gaming rig
   window.addEventListener('mousemove', (e) => {
-    if (!overlay.classList.contains('open') || !shadeWrapper) return;
+    if (!overlay.classList.contains('open') || !gamingPcChassis) return;
     const normX = (e.clientX / window.innerWidth - 0.5) * 2;
     const normY = (e.clientY / window.innerHeight - 0.5) * 2;
-    shadeWrapper.style.transform = `rotate(${normX * 2.2}deg) translateY(${normY * 2}px)`;
+    gamingPcChassis.style.transform = `perspective(1000px) rotateY(${normX * 6}deg) rotateX(${-normY * 4}deg)`;
   });
 
-  // Verlet Physics Pull-Chain
-  const numNodes = 14;
-  const segmentLength = 10;
-  const anchor = { x: 20, y: 8 };
-  const nodes = Array.from({ length: numNodes }, (_, i) => ({
-    x: anchor.x + i * 2.5,
-    y: anchor.y + i * segmentLength,
-    oldX: anchor.x + i * 2.5,
-    oldY: anchor.y + i * segmentLength,
-  }));
-
-  let isDragging = false;
-  let hasTriggeredPull = false;
-  let pointer = { x: 0, y: 0 };
-
-  function getMousePos(evt) {
-    const rect = chainCanvas.getBoundingClientRect();
-    const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-    const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-    return {
-      x: clientX - rect.left,
-      y: clientY - rect.top,
-    };
-  }
-
-  function startDrag(e) {
-    const pos = getMousePos(e);
-    const tip = nodes[nodes.length - 1];
-    const dist = Math.hypot(pos.x - tip.x, pos.y - tip.y);
-    if (dist < 75 || (pos.x < 100 && pos.y < 230)) {
-      isDragging = true;
-      hasTriggeredPull = false;
-      pointer = pos;
-    }
-  }
-
-  function moveDrag(e) {
-    if (!isDragging) return;
-    pointer = getMousePos(e);
-    const tip = nodes[nodes.length - 1];
-    const pullDistance = tip.y - anchor.y;
-    if (pullDistance > 168 && !hasTriggeredPull) {
-      hasTriggeredPull = true;
-      toggleLamp();
-    }
-  }
-
-  function endDrag() {
-    if (isDragging) {
-      const tip = nodes[nodes.length - 1];
-      if (!hasTriggeredPull && Math.hypot(pointer.x - tip.x, pointer.y - tip.y) < 65) {
-        toggleLamp();
-      }
-      isDragging = false;
-    }
-  }
-
-  chainCanvas.addEventListener('mousedown', startDrag);
-  window.addEventListener('mousemove', moveDrag);
-  window.addEventListener('mouseup', endDrag);
-
-  chainCanvas.addEventListener('touchstart', startDrag, { passive: true });
-  window.addEventListener('touchmove', moveDrag, { passive: true });
-  window.addEventListener('touchend', endDrag);
-
-  function updateChain() {
-    for (let i = 1; i < numNodes; i++) {
-      const n = nodes[i];
-      const vx = (n.x - n.oldX) * 0.94;
-      const vy = (n.y - n.oldY) * 0.94;
-      n.oldX = n.x;
-      n.oldY = n.y;
-      n.x += vx;
-      n.y += vy + 0.45;
-    }
-
-    if (isDragging) {
-      const tip = nodes[numNodes - 1];
-      tip.x = Math.max(5, Math.min(145, pointer.x));
-      tip.y = Math.max(40, Math.min(225, pointer.y));
-    }
-
-    for (let iter = 0; iter < 6; iter++) {
-      nodes[0].x = anchor.x;
-      nodes[0].y = anchor.y;
-
-      for (let i = 0; i < numNodes - 1; i++) {
-        const n1 = nodes[i];
-        const n2 = nodes[i + 1];
-        const dx = n2.x - n1.x;
-        const dy = n2.y - n1.y;
-        const dist = Math.hypot(dx, dy) || 0.001;
-        const diff = (segmentLength - dist) / dist;
-        const offsetX = dx * diff * 0.5;
-        const offsetY = dy * diff * 0.5;
-
-        if (i !== 0) {
-          n1.x -= offsetX;
-          n1.y -= offsetY;
-        }
-        if (!(isDragging && i + 1 === numNodes - 1)) {
-          n2.x += offsetX;
-          n2.y += offsetY;
-        }
-      }
-    }
-  }
-
-  function drawChain() {
-    cCtx.clearRect(0, 0, chainCanvas.width, chainCanvas.height);
-
-    cCtx.beginPath();
-    cCtx.moveTo(nodes[0].x, nodes[0].y);
-    for (let i = 1; i < numNodes; i++) {
-      cCtx.lineTo(nodes[i].x, nodes[i].y);
-    }
-    cCtx.strokeStyle = lampLit ? '#f7d399' : '#8c7a6b';
-    cCtx.lineWidth = 1.6;
-    cCtx.stroke();
-
-    for (let i = 1; i < numNodes - 1; i++) {
-      cCtx.beginPath();
-      cCtx.arc(nodes[i].x, nodes[i].y, 1.8, 0, Math.PI * 2);
-      cCtx.fillStyle = lampLit ? '#ffe6ba' : '#a89482';
-      cCtx.fill();
-    }
-
-    const tip = nodes[numNodes - 1];
-    cCtx.beginPath();
-    cCtx.arc(tip.x, tip.y, 4.5, 0, Math.PI * 2);
-    cCtx.fillStyle = lampLit ? '#ffcf87' : '#bfa68a';
-    cCtx.shadowColor = lampLit ? '#f5b368' : 'transparent';
-    cCtx.shadowBlur = lampLit ? 10 : 0;
-    cCtx.fill();
-    cCtx.shadowBlur = 0;
-  }
-
+  // Cyber Sparks & Floating RGB Embers in Neon Red and Neon Green
   let width = 0;
   let height = 0;
   function resizeParticles() {
@@ -813,18 +707,29 @@ function setupLampPhysicsAndParticles() {
   window.addEventListener('resize', resizeParticles);
   resizeParticles();
 
-  const particles = Array.from({ length: 34 }, (_, i) => ({
-    x: Math.random() * width,
-    y: Math.random() * height,
-    r: i < 8 ? Math.random() * 26 + 12 : Math.random() * 2 + 0.8,
-    isBokeh: i < 8,
-    vx: (Math.random() - 0.5) * 0.25,
-    vy: -Math.random() * 0.25 - 0.08,
-    alpha: Math.random() * 0.4 + 0.1,
-  }));
+  // Create dual-colored cyber embers: alternating red (#ff2a5f) and green (#00ff88)
+  const particles = Array.from({ length: 42 }, (_, i) => {
+    const isRed = i % 2 === 0;
+    return {
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: i < 10 ? Math.random() * 22 + 10 : Math.random() * 2.4 + 1.2,
+      isBokeh: i < 10,
+      isRed: isRed,
+      colorHex: isRed ? '#ff2a5f' : '#00ff88',
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: -Math.random() * 0.45 - 0.15,
+      alpha: Math.random() * 0.45 + 0.15,
+      pulseSpeed: Math.random() * 0.03 + 0.015,
+      pulseOffset: Math.random() * Math.PI * 2,
+    };
+  });
 
+  let tick = 0;
   function drawParticles() {
     pCtx.clearRect(0, 0, width, height);
+    tick += 0.03;
+
     for (const p of particles) {
       p.x += p.vx;
       p.y += p.vy;
@@ -832,24 +737,42 @@ function setupLampPhysicsAndParticles() {
       if (p.x < -40) p.x = width + 40;
       if (p.x > width + 40) p.x = -40;
 
+      const dynamicAlpha = lampLit
+        ? p.alpha * (0.8 + 0.2 * Math.sin(tick + p.pulseOffset))
+        : p.alpha * 0.15;
+
       pCtx.beginPath();
       pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
 
       if (p.isBokeh) {
-        pCtx.fillStyle = lampLit
-          ? `rgba(245, 179, 104, ${p.alpha * 0.22})`
-          : `rgba(255, 255, 255, ${p.alpha * 0.04})`;
-        pCtx.fill();
-        pCtx.strokeStyle = lampLit
-          ? `rgba(255, 215, 160, ${p.alpha * 0.28})`
-          : `rgba(255, 255, 255, ${p.alpha * 0.06})`;
-        pCtx.lineWidth = 1;
-        pCtx.stroke();
+        if (lampLit) {
+          pCtx.fillStyle = p.isRed
+            ? `rgba(255, 42, 95, ${dynamicAlpha * 0.18})`
+            : `rgba(0, 255, 136, ${dynamicAlpha * 0.18})`;
+          pCtx.fill();
+          pCtx.strokeStyle = p.isRed
+            ? `rgba(255, 80, 130, ${dynamicAlpha * 0.25})`
+            : `rgba(50, 255, 170, ${dynamicAlpha * 0.25})`;
+          pCtx.lineWidth = 1;
+          pCtx.stroke();
+        } else {
+          pCtx.fillStyle = `rgba(255, 255, 255, ${dynamicAlpha * 0.05})`;
+          pCtx.fill();
+        }
       } else {
-        pCtx.fillStyle = lampLit
-          ? `rgba(255, 224, 175, ${p.alpha})`
-          : `rgba(255, 255, 255, ${p.alpha * 0.25})`;
+        if (lampLit) {
+          pCtx.fillStyle = p.isRed
+            ? `rgba(255, 70, 110, ${dynamicAlpha * 0.9})`
+            : `rgba(40, 255, 160, ${dynamicAlpha * 0.9})`;
+          pCtx.shadowColor = p.colorHex;
+          pCtx.shadowBlur = 8;
+        } else {
+          pCtx.fillStyle = `rgba(255, 255, 255, ${dynamicAlpha * 0.25})`;
+          pCtx.shadowColor = 'transparent';
+          pCtx.shadowBlur = 0;
+        }
         pCtx.fill();
+        pCtx.shadowBlur = 0;
       }
     }
   }
@@ -859,14 +782,13 @@ function setupLampPhysicsAndParticles() {
       animFrameId = null;
       return;
     }
-    updateChain();
-    drawChain();
     drawParticles();
     animFrameId = requestAnimationFrame(animate);
   }
 
   overlay._startLoop = () => {
     resizeParticles();
+    setLit(true);
     if (!animFrameId) {
       animFrameId = requestAnimationFrame(animate);
     }
@@ -891,7 +813,7 @@ export function initAuthLamp(firebaseDeps) {
 
 export function openAuthLamp(mode = 'login') {
   if (!lampInitialized) return;
-  currentAuthMode = mode;
+  currentAuthMode = mode === 'signup' || mode === 'forgot' ? mode : 'login';
   const overlay = document.getElementById('lampAuthOverlay');
   renderCardContent();
   overlay.classList.add('open');
@@ -919,4 +841,3 @@ export function refreshAuthLamp() {
   if (!lampInitialized || !overlay || !overlay.classList.contains('open')) return;
   renderCardContent();
 }
-

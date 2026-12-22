@@ -28,28 +28,46 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    // Single Verified Owner Admin (rb610883@gmail.com only)
-    function isOwnerAdmin() {
-      return isSignedIn()
+    function isEmailVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    // Bootstrapped Owner Admin (verified email rb610883@gmail.com)
+    function isBootstrappedOwner() {
+      return isEmailVerified()
         && request.auth.token.email is string
-        && request.auth.token.email.lower() == 'rb610883@gmail.com'
-        && request.auth.token.email_verified == true;
+        && request.auth.token.email.lower() == 'rb610883@gmail.com';
+    }
+
+    // Role-based Owner Admin stored in /users/{uid}.role == 'owner'
+    function hasOwnerRole() {
+      return isEmailVerified()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'owner';
+    }
+
+    function isOwnerAdmin() {
+      return isBootstrappedOwner() || hasOwnerRole();
+    }
+
+    function isValidRole(role) {
+      return role is string && (role == 'user' || role == 'owner');
     }
 
     // Validation Blueprint: UserProfile
     function isValidUserProfile(data, userId) {
-      return data.keys().hasAll(['uid', 'username', 'email', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'username', 'email', 'createdAt', 'updatedAt'])
+      return data.keys().hasAll(['uid', 'username', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'username', 'email', 'role', 'createdAt', 'updatedAt'])
         && data.uid is string
         && data.uid.size() > 0
         && data.uid.size() <= 128
-        && data.uid == request.auth.uid
         && data.uid == userId
         && data.username is string
         && data.username.size() >= 1
         && data.username.size() <= 80
         && data.email is string
         && data.email.size() <= 254
+        && isValidRole(data.role)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -130,25 +148,47 @@ service cloud.firestore {
     }
 
     match /users/{userId} {
-      // PII Isolation: Only the player themselves (or the single verified Owner Admin) may read
+      // PII Isolation: Only the player themselves (or a verified Owner Admin) may read
       allow get: if isValidId(userId) && (isSelf(userId) || isOwnerAdmin());
       allow list: if isOwnerAdmin();
 
+      // Prevent self-assigned owner role: only bootstrapped owner may create with role 'owner'
       allow create: if isSignedIn()
         && isValidId(userId)
         && isSelf(userId)
         && isValidUserProfile(incoming(), userId)
+        && incoming().uid == request.auth.uid
         && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
+        && incoming().updatedAt == request.time
+        && (incoming().role == 'user' || (incoming().role == 'owner' && isBootstrappedOwner()));
 
       allow update: if isSignedIn()
         && isValidId(userId)
-        && (isSelf(userId) || isOwnerAdmin())
         && isValidUserProfile(incoming(), userId)
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'email', 'updatedAt']);
+        && (
+          // Tier 1: Owner Admin may update profile fields including role ('user' | 'owner')
+          (
+            isOwnerAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'email', 'role', 'updatedAt'])
+          )
+          // Tier 2: Player updating their own non-privilege fields (role immutable)
+          || (
+            isSelf(userId)
+            && ('role' in existing())
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'email', 'updatedAt'])
+          )
+          // One-time migration: backfill missing role on pre-existing user document
+          || (
+            isSelf(userId)
+            && !('role' in existing())
+            && (incoming().role == 'user' || (incoming().role == 'owner' && isBootstrappedOwner()))
+            && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'email', 'role', 'updatedAt'])
+          )
+        );
 
       allow delete: if isValidId(userId) && (isSelf(userId) || isOwnerAdmin());
     }
@@ -164,11 +204,15 @@ service cloud.firestore {
       allow update: if isOwnerAdmin()
         && isValidId(configId)
         && isValidSiteConfig(incoming())
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'welcomePrefix', 'brandHighlight', 'aboutText',
-          'catalogTitle', 'gamezoneSectionTitle', 'footerText',
-          'adsenseClientId', 'updatedBy', 'updatedAt'
-        ]);
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'welcomePrefix', 'brandHighlight', 'aboutText',
+            'catalogTitle', 'gamezoneSectionTitle', 'footerText',
+            'adsenseClientId', 'updatedBy', 'updatedAt'
+          ])
+          // Allow verified owner to clean up legacy fields while incoming() stays strictly validated
+          || incoming().diff(existing()).removedKeys().size() > 0
+        );
 
       allow delete: if isOwnerAdmin() && isValidId(configId);
     }
@@ -185,13 +229,24 @@ service cloud.firestore {
       allow update: if isOwnerAdmin()
         && isValidId(gameId)
         && isValidGameItem(incoming(), gameId)
-        && incoming().id == existing().id
-        && incoming().createdAt == existing().createdAt
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'title', 'description', 'pc', 'siteUrl', 'thumbnail',
-          'videoId', 'genre', 'ageRating', 'isGameZone', 'hidden',
-          'updatedBy', 'updatedAt'
-        ]);
+        && (!('id' in existing()) || incoming().id == existing().id)
+        && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt)
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'description', 'pc', 'siteUrl', 'thumbnail',
+            'videoId', 'genre', 'ageRating', 'isGameZone', 'hidden',
+            'updatedBy', 'updatedAt'
+          ])
+          // Allow verified owner to normalize legacy game docs (e.g., removing 'trending' or adding missing 'id'/'createdAt')
+          || (
+            (!('createdAt' in existing()) || !('id' in existing()) || ('trending' in existing()))
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'id', 'title', 'description', 'pc', 'siteUrl', 'thumbnail',
+              'videoId', 'genre', 'ageRating', 'isGameZone', 'hidden',
+              'trending', 'updatedBy', 'createdAt', 'updatedAt'
+            ])
+          )
+        );
 
       allow delete: if isOwnerAdmin() && isValidId(gameId);
     }
@@ -207,12 +262,15 @@ service cloud.firestore {
       allow update: if isOwnerAdmin()
         && isValidId(slotId)
         && isValidAdSlot(incoming(), slotId)
-        && incoming().slotId == existing().slotId
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'label', 'enabled', 'adsenseSlotId',
-          'customHeadline', 'customBody', 'customCta', 'customUrl',
-          'updatedBy', 'updatedAt'
-        ]);
+        && (!('slotId' in existing()) || incoming().slotId == existing().slotId)
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'label', 'enabled', 'adsenseSlotId',
+            'customHeadline', 'customBody', 'customCta', 'customUrl',
+            'updatedBy', 'updatedAt'
+          ])
+          || incoming().diff(existing()).removedKeys().size() > 0
+        );
 
       allow delete: if isOwnerAdmin() && isValidId(slotId);
     }
