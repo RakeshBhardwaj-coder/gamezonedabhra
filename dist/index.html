@@ -28,30 +28,14 @@
   <meta name="twitter:title" content="GameZone : All PC games you want to play!">
   <meta name="twitter:description" content="This contains all pc games you are willing to play. Watch game trailers, launch web games, and explore GameZone Games.">
   <link rel="canonical" href="https://gamezonedabhara.web.app/">
-  <script type="module" crossorigin src="/assets/index-Di9KKEVm.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CVb-xVDi.css">
+  <script type="module" crossorigin src="/assets/index-CQmY367G.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-7zYNLXFF.css">
 </head>
 
 <body>
   <button class="pageup-btn hidden" id="pageUpButton" aria-label="Scroll to top">
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAYAAACpSkzOAAAACXBIWXMAAAsTAAALEwEAmpwYAAAB10lEQVR4nMVWS05CMRQ9RCLiHsQga8CBYeBMITh3AQJ7QHQXoiSIKzAYlqEYZ6xAURyKAxlIzSXnJddaaPkknuTl5d2e9vT2fvoAPxIACgAaAB4B9AGM+O7SnidvIcQBVLig4TMG8Aagx/dYjQmvzHnB2AbwxAVk9016Ze96g/YmeYZep0JEdgEMOOkWQDpwc2kAbc4Tb7M+TwY8kiqAGOZDDMCpOmKnZ3F1XFXPYseeTdTUMf6JWUUd17RFxF4nr+7h3ZFX0gMJZs3XjJhoERMglmGCvOgkKnBicw4REyDWIucwMjRoKHhEhpbI0CNW5PhlZJAK/2Zd2NAiOUsoZ4nZSDIDHyLDK9PRBVnkE8C++jZ8BHsAPtS3jXfGaYIR24oLkSeYIgTlmQs9JtkEfRaqC1pkmpCL5/RoVowQKOTCph2jqxlZt4zQEXkXkSFPw/WKhW7IO7A7gyTFzoqEMqozrOuBMie3PQ0zRCgGoEPOiT0YZ7c1bPXL4JzrSJKtuQgpdUXXFryPztR9tDWLnCXJsNX7YqZj0gm9YbVn0TGO2IWLjjpL0t5S/wxdnyeumJWYNToB9F+QUc8zA++MSQgkNeU+kaKWChfhKG3veQVInfxK4X/DD6fQvzje83l0AAAAAElFTkSuQmCC" alt="Scroll to Top">
   </button>
-
-  <!-- Owner Quick Control Bar (visible only when signed in as verified owner) -->
-  <div id="ownerBar" class="owner-bar" style="display: none;">
-    <div class="owner-bar-inner">
-      <div class="owner-bar-identity">
-        <span class="owner-bar-title">Owner Studio</span>
-        <span class="owner-bar-email" id="ownerBarEmail"></span>
-      </div>
-      <div class="owner-bar-actions">
-        <button type="button" id="ownerOpenDashboardBtn" class="owner-bar-btn primary">Owner Dashboard</button>
-        <button type="button" id="ownerEditHeroBtn" class="owner-bar-btn">Edit Hero &amp; Site</button>
-        <button type="button" id="ownerEditAdsBtn" class="owner-bar-btn">Manage Ads</button>
-        <button type="button" id="ownerSignOutBtn" class="owner-bar-btn danger">Sign Out</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Header / Navbar -->
   <nav>
@@ -95,7 +79,7 @@
       <div class="nav-links" id="menu">
         <a id="home" href="#">Home</a>
         <a id="gamezone-games" href="#">GameZone<br>Games</a>
-        <a id="bbthdabhraNavBtn" href="https://bbthdabhra.web.app" target="_blank" rel="noopener noreferrer" title="Bhardwaj Brothers Tech Hub Dabhra">BBTH</a>
+        <a id="bbthdabhraNavBtn" href="https://bbthdabhra.web.app" target="_blank" rel="noopener noreferrer" title="BBTH Website">BBTH<br>website</a>
         <a id="loginNavBtn" href="#">Login</a>
 
         <label class="switch" id="night-mode-button" title="Toggle Night Mode">
@@ -125,9 +109,6 @@
         </button>
         <div class="user-options">
           <div class="user-name">User</div>
-          <div class="user-email">example@gmail.com</div>
-          <a id="userProfile" href="#">Your Profile</a>
-          <a id="ownerDashboardOption" href="#" style="display: none;">Owner Dashboard</a>
           <a id="userBtn" href="#">Switch / Login</a>
           <a class="logout-option" id="logoutOption" href="#">Logout</a>
         </div>
@@ -137,7 +118,7 @@
   <!-- Nav Bar End -->
 
   <div class="center-text">
-    <h2 id="welcome-text"><span id="welcome-prefix">Welcome to </span><span id="gamezone-text">GameZone!</span></h2>
+    <h2 id="welcome-text"><span id="welcome-prefix">Welcome To </span><span id="gamezone-text">Game Zone Dabra</span></h2>
     <p id="about-text">Don't have a high-budget PC? No problem! Dive into the heart of true gaming at GameZone<br> right there in Bilaspur, Koni.</p>
     <button type="button" id="inlineEditHeroBtn" class="inline-owner-edit-btn" style="display: none;">Edit Banner</button>
   </div>
@@ -150,9 +131,6 @@
   </section>
 
   <div class="centeredContainer">
-    <!-- User Profile -->
-    <div id="place-for-user-profile" class="place-for-user-profile" style="display: none;"></div>
-
     <!-- Owner Editable Dashboard -->
     <div id="place-for-owner-dashboard" class="place-for-owner-dashboard" style="display: none;"></div>
 
@@ -160,6 +138,7 @@
     <div id="all-games-place" class="all-games-place">
       <div class="catalog-heading-row">
         <h1 id="available-text">Available Games</h1>
+        <button type="button" id="inlineAddGameBtn" class="inline-owner-edit-btn" style="display: none;">+ Add Game</button>
         <button type="button" id="inlineEditCatalogBtn" class="inline-owner-edit-btn" style="display: none;">Edit Section</button>
       </div>
 
@@ -218,7 +197,8 @@
           <div class="copyright-box">
             <p class="copyright" id="footer-copyright-text">&copy; Copyright <strong>Game Zone</strong>. All Rights Reserved</p>
             <div class="footer-links">
-              <a href="#owner" id="footerOwnerLoginBtn">Owner Login</a>
+              <a href="bladefight-privacy-policy.html">BladeFight.io Privacy Policy</a>
+              <a href="bladefight-terms.html">BladeFight.io Terms &amp; Conditions</a>
             </div>
           </div>
         </div>
