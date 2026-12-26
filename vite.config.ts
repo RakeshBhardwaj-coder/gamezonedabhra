@@ -8,6 +8,7 @@ const configDir = path.dirname(fileURLToPath(import.meta.url));
 const STATIC_ENTRIES = [
   'account',
   'ads.txt',
+  'app-ads.txt',
   'bladefight',
   'bladefight-privacy-policy.html',
   'bladefight-terms.html',
